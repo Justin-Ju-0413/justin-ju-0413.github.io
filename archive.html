@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="巨嘉兴（Jiaxing Ju / Justin JU）的研究与作品。浏览 RISC-V 与 FPGA 实验、软件作品、课程研究和校园写作。" data-en="Explore Jiaxing Ju’s RISC-V and FPGA experiments, software projects, course research, and writing at SCUT and CityUHK.">
+  <meta name="theme-color" content="#f7f5f2">
+  <title data-en="Research &amp; project archive · Justin JU">研究与作品档案 · Justin JU</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=20261202d">
+  <link rel="stylesheet" href="./archive.css?v=20261202d">
+  <script src="./script.js?v=20261202e" defer></script>
+  <noscript><style>.masthead .languages { display: none; }</style></noscript>
+</head>
+<body class="archive-page" id="top">
+  <div class="sheet">
+    <header class="masthead">
+      <a class="signature" href="./index.html" lang="en">Justin JU</a>
+      <nav class="masthead-nav">
+        <a class="notes-link" href="./index.html"><span data-copy="zh" lang="zh-CN">首页</span><span data-copy="en" lang="en">Home</span></a>
+        <a class="notes-link" href="#top" aria-current="page">
+          <span data-copy="zh" lang="zh-CN"><span class="archive-nav-prefix">研究与作品</span>档案</span>
+          <span data-copy="en" lang="en"><span class="archive-nav-prefix">Research &amp; project </span><span class="archive-nav-long-end">archive</span><span class="archive-nav-short-end">Archive</span></span>
+        </a>
+        <div class="languages" role="group" aria-label="语言 / Language">
+          <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="true">中文</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </header>
+    <main class="archive-layout" id="archive">
+      <h1 class="archive-title" id="archive-title"><span data-copy="zh" lang="zh-CN">研究与作品档案</span><span data-copy="en" lang="en">Research &amp; project archive</span></h1>
+      <nav class="archive-nav" aria-label="档案目录 / Archive contents">
+        <a href="#research"><span data-copy="zh" lang="zh-CN">研究</span><span data-copy="en" lang="en">Research</span></a>
+        <a href="#engineering"><span data-copy="zh" lang="zh-CN">工程作品</span><span data-copy="en" lang="en">Engineering</span></a>
+        <a href="#learning"><span data-copy="zh" lang="zh-CN">课程与校园</span><span data-copy="en" lang="en">Courses &amp; campus</span></a>
+      </nav>
+      <div class="archive-body">
+        <section class="archive-section" id="research" aria-labelledby="research-title">
+          <h2 class="archive-section-title" id="research-title"><span data-copy="zh" lang="zh-CN">研究</span><span data-copy="en" lang="en">Research</span></h2>
+          <article class="archive-entry" id="nice">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2026.05–08</span><span data-copy="en" lang="en">May–Aug 2026</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">从 RISC-V 协处理器到片上暂存区</span><span data-copy="en" lang="en">From a RISC-V coprocessor to on-chip storage</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我把 4×4 INT8 乘加阵列通过 NICE 接入蜂鸟 E203。整机仿真通过后，我在 Artix-7 上运行 LeNet-5，串口逐项记录了十张指定 MNIST 图像的预测，十项均与预期一致。</span><span data-copy="en" lang="en">I connected a 4×4 INT8 multiply–accumulate array to the Hummingbird E203 through NICE. After full-SoC simulation, I ran LeNet-5 on an Artix-7 FPGA. The serial log records the expected class for each of ten selected MNIST images.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/env-baseline-2026-07-27/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/lenet5_uart_output.txt"><span data-copy="zh" lang="zh-CN">FPGA 串口记录</span><span data-copy="en" lang="en">FPGA serial log</span></a>
+              <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/releases/tag/mphil-nice-v2-poc-v0.1.0"><span data-copy="zh" lang="zh-CN">NICE v2 发布记录</span><span data-copy="en" lang="en">NICE v2 release</span></a></div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">后续原型验证了什么？</span><span data-copy="en" lang="en">What did the follow-up prototype verify?</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">8 月的 NICE v2 原型让我从计算转向数据搬运。它支持能力查询、对齐的单字载入、两个各容纳 16 个字的暂存区，以及状态查询。发布记录列出 7 项 Python 参考测试、19 项原有 RTL 回归和 16 项 v2 定向检查。</span><span data-copy="en" lang="en">The August NICE v2 prototype shifted my focus from computation to moving data. It implements capability discovery, aligned single-word loads into two 16-word scratchpad banks, and status queries. The release lists seven Python reference checks, 19 existing RTL regressions, and 16 targeted v2 RTL checks.</span></p>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="gemmini-scales">
+            <div class="archive-date"><time datetime="2026-09"><span data-copy="zh" lang="zh-CN">2026.09</span><span data-copy="en" lang="en">Sep 2026</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">同一矩阵乘法，两种数据流</span><span data-copy="en" lang="en">One matrix multiplication, two dataflows</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在同一 Gemmini 配置上改变方阵阶数，对比权重驻留和输出驻留。每种配置重复三次，共 30 次测量。64×64 方阵相乘时，两种数据流的核内执行时间分别是 2,791 和 4,609 周期。</span><span data-copy="en" lang="en">I varied the square matrix size on one Gemmini configuration and timed weight-stationary and output-stationary execution. Three runs per configuration gave 30 measurements. At size 64×64, the kernels took 2,791 and 4,609 cycles respectively.</span></p>
+              <figure class="scale-figure">
+                <figcaption><span data-copy="zh" lang="zh-CN">方阵阶数与核内执行周期</span><span data-copy="en" lang="en">Matrix order and kernel cycles</span></figcaption>
+                <div class="scale-legend"><span class="scale-series-ws"><span data-copy="zh" lang="zh-CN">权重驻留（WS）</span><span data-copy="en" lang="en">Weight-stationary (WS)</span></span><span class="scale-series-os"><span data-copy="zh" lang="zh-CN">输出驻留（OS）</span><span data-copy="en" lang="en">Output-stationary (OS)</span></span></div>
+                <div class="scale-plot" aria-hidden="true">
+                  <div class="scale-y-labels"><span>20,000</span><span>10,000</span><span>0</span></div>
+                  <svg class="scale-lines" viewBox="0 0 560 180" preserveAspectRatio="none" focusable="false">
+                    <path class="scale-guides" d="M0 0H560 M0 90H560 M0 180H560"/>
+                    <polyline class="scale-line-os" points="0,170.451 80,164.529 240,138.519 400,91.080 560,11.025"/>
+                    <polyline class="scale-line-ws" points="0,174.879 80,171.648 240,154.881 400,123.003 560,79.605"/>
+                  </svg>
+                  <div class="scale-x-labels"><span style="left:0.0000%">16</span><span style="left:14.2857%">32</span><span style="left:42.8571%">64</span><span style="left:71.4286%">96</span><span style="left:100.0000%">128</span></div>
+                </div>
+                <div class="scale-x-title"><span data-copy="zh" lang="zh-CN">方阵阶数 N</span><span data-copy="en" lang="en">Matrix order N</span></div>
+              </figure>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">查看五种规模的原始数值</span><span data-copy="en" lang="en">Read the five measured sizes</span></summary>
+                <table class="scale-values">
+                <caption><span data-copy="zh" lang="zh-CN">方阵乘法核内执行周期，每种配置重复三次</span><span data-copy="en" lang="en">Square multiplication kernel cycles, three runs per configuration</span></caption>
+                <thead><tr><th scope="col">N</th><th scope="col">WS</th><th scope="col">OS</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">16</th><td>569</td><td>1,061</td></tr>
+                  <tr><th scope="row">32</th><td>928</td><td>1,719</td></tr>
+                  <tr><th scope="row">64</th><td>2,791</td><td>4,609</td></tr>
+                  <tr><th scope="row">96</th><td>6,333</td><td>9,880</td></tr>
+                  <tr><th scope="row">128</th><td>11,155</td><td>18,775</td></tr>
+                </tbody>
+              </table>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="dail-events">
+            <div class="archive-date"><time datetime="2026-11-05"><span data-copy="zh" lang="zh-CN">2026.11.05</span><span data-copy="en" lang="en">5 Nov 2026</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">一次复用怎样计数？</span><span data-copy="en" lang="en">What counts as one reuse?</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我把 DAIL 文献中的动作定义与 Gemmini 的命令和事件逐一对应。在 64³ 方阵案例里，B 矩阵复用和 C 矩阵累加恰好都是 48 次。改用 32×48×64 的非方阵后，两项分别是 12 次和 18 次，这个对照揭示了它们各自在数什么。</span><span data-copy="en" lang="en">I traced the action definitions in DAIL to Gemmini commands and events. Reuse of matrix B and accumulation into C both occurred 48 times in the 64³ case. With a 32×48×64 multiplication, the counts became 12 and 18. Changing the shape exposed what each counter was measuring.</span></p>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">怎样核对事件与结果</span><span data-copy="en" lang="en">How I checked the events</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">七次功能运行覆盖 5,475 个输出元素。我用主机端独立校验，并从源码和配置重建日志缺少的维度。这里记录的是操作次数。</span><span data-copy="en" lang="en">Seven functional runs covered 5,475 output elements. I checked the results independently on the host and recovered dimensions absent from the trace using the source and configuration. These measurements count operations.</span></p>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="bert">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2026.11–12</span><span data-copy="en" lang="en">Nov–Dec 2026</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">BERT FFN 的时间花在哪里？</span><span data-copy="en" lang="en">Where does a BERT feed-forward block spend its time?</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在同一输入的第一个分块上，我把主机端浮点激活换成定点查表。权重驻留的整段执行时间从 294,745 降到 77,998 周期。计时覆盖了主机激活和 Gemmini 矩阵投影。</span><span data-copy="en" lang="en">On the first tile of the same input, I replaced the host’s floating-point activation with a fixed-point lookup table. The weight-stationary run fell from 294,745 to 77,998 cycles across the full window, including host activation and Gemmini matrix projections.</span></p>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">速度变化后的数值复核</span><span data-copy="en" lang="en">Checking the numerical change</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我随后对同一句输入的八个分块逐元素检查。有 34 个激活值与参考不同，共检查 8,192 个，最大绝对偏差为一个 INT8 量化单位。这个误差测量针对激活张量。</span><span data-copy="en" lang="en">I then checked eight tiles of the same input element by element. Of 8,192 activation values, 34 differed from the reference, by at most one INT8 quantization step. This comparison measures error in the activation tensor.</span></p>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="mamba">
+            <div class="archive-date"><time datetime="2026-12-02"><span data-copy="zh" lang="zh-CN">2026.12.02</span><span data-copy="en" lang="en">2 Dec 2026</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">Mamba-2 解码中的状态放置</span><span data-copy="en" lang="en">Where should the state live during Mamba-2 decoding?</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我先用 240 B 合成状态隔离两步解码间的一次搬运，再将矩阵投影加入同一个计时窗口。16 头合成负载中，交换两种策略的运行顺序后，片上驻留分别节省 1,348 和 1,549 周期。同策略对照的最大波动为 450 周期。</span><span data-copy="en" lang="en">I first isolated a transfer between two decode steps using a synthetic 240-byte state, then included matrix projections in the timing window. On a synthetic 16-head workload, keeping the state resident saved 1,348 or 1,549 cycles depending on the order of the two policies. The largest same-policy control difference was 450 cycles.</span></p>
+              <div class="archive-links"><a class="text-link" href="./index.html#state-placement"><span data-copy="zh" lang="zh-CN">打开两步解码交互图</span><span data-copy="en" lang="en">Explore the two-step decode diagram</span></a></div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">48 头反例与真实层的验证进度</span><span data-copy="en" lang="en">A 48-head counterexample and the real-layer check</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">48 头实验中，我让第一次投影临时借用尚未装入状态的暂存行。换一种热身方式，这个方案由慢 2,553 周期变为快 3,006 周期。这促使我把热身条件和执行次序一起记录。</span><span data-copy="en" lang="en">In the 48-head experiment, the first projection borrowed scratchpad rows before they held state. A change in warm-up turned a 2,553-cycle loss into a 3,006-cycle gain. I now record the warm-up policy alongside the execution order.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">真实 Mamba-2 130M 第 0 层的 FP32 状态占 768 KiB，卷积缓存另占 28 KiB。这套 Gemmini 的暂存区容量为 256 KiB。两步数值比较已在 CPU 上完成，混合精度映射已通过 Spike 数值自检；真实层的 RTL 执行时间仍待验证。</span><span data-copy="en" lang="en">The real first mixer of Mamba-2 130M has 768 KiB of FP32 state plus 28 KiB of convolution cache. This Gemmini configuration has a 256 KiB scratchpad. I completed the two-step numerical comparison on the CPU and checked the mixed-precision mapping in Spike. Real-layer RTL timing is still open.</span></p>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="reading">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2026.11–12</span><span data-copy="en" lang="en">Nov–Dec 2026</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">从十二篇选读到一次组会报告</span><span data-copy="en" lang="en">From a twelve-paper reading guide to a lab seminar</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">11 月，我把 FPGA 与 AI 的十二篇优先选读整理进七个主题，从器件与数据流读到动态推理和硬件设计工具。12 月 1 日的 CALAS 组会上，我用 BERT FFN 讨论了一个测量问题：怎样把主机激活和加速器投影放进同一个计时窗口？</span><span data-copy="en" lang="en">In November I organized twelve FPGA and AI readings around seven themes, from devices and dataflow to dynamic inference and hardware design tools. At the CALAS seminar on 1 December, I used a BERT feed-forward tile to ask how one timing window could capture both host activation and accelerator projections.</span></p>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">十二篇核心选读与资料规模</span><span data-copy="en" lang="en">The twelve readings and the collection</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">截至 2026 年 11 月 26 日，检索库收录 247 条研究记录、79 张阅读卡和 37 份重点原文审读。以下十二篇是阅读路线的起点。</span><span data-copy="en" lang="en">On 26 November 2026, the searchable collection held 247 research records, 79 reading cards, and 37 in-depth source reviews. These twelve papers are the starting points for the reading guide.</span></p>
+              <ol class="archive-papers" lang="en">
+                <li><a class="text-link" href="https://aarongraham9.github.io/vtr8_trets.pdf">VTR 8 (PDF)</a></li>
+                <li><a class="text-link" href="https://vast.cs.ucla.edu/publications/fpga-hls-today-successes-challenges-and-opportunities">FPGA HLS Today</a></li>
+                <li><a class="text-link" href="https://www.cs.colostate.edu/~cs475/f19/more_assignments/Labs/L10/RooflineCACM2009.pdf">Roofline (PDF)</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/1809.04570">FINN-R</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2512.01463">hls4ml</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/1806.08862">BISMO</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2304.08400">ATHEENA</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2401.05626">ESDA</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2106.07597">MLPerf Tiny</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2401.03868">FlightLLM</a></li>
+                <li><a class="text-link" href="https://arxiv.org/abs/2502.15260">LightMamba</a></li>
+                <li><a class="text-link" href="https://papers.neurips.cc/paper_files/paper/2023/hash/8dfc3a2720a4112243a285b98e0d4415-Abstract-Datasets_and_Benchmarks.html">HLSyn</a></li>
+              </ol>
+              </details>
+            </div>
+          </article>
+        </section>
+        <section id="engineering" class="archive-section engineering-section" aria-labelledby="engineering-title">
+          <h2 id="engineering-title" class="archive-section-title">
+            <span lang="zh-CN" data-copy="zh">工程作品</span><span lang="en" data-copy="en">Engineering work</span>
+          </h2>
+
+          <article id="aihome" class="project-row" aria-labelledby="aihome-title">
+            <div class="project-copy">
+              <h3 id="aihome-title" lang="en">AIHome</h3>
+              <p><span lang="zh-CN" data-copy="zh">我把散落在本机的智能体和技能配置整理成看板。项目读取 <code>AGENTS.md</code> 和 <code>SKILL.md</code>，可以拖动卡片分组，也可以在关系图中查看依赖。</span><span lang="en" data-copy="en">I built a local workspace that turns <code>AGENTS.md</code> and <code>SKILL.md</code> files into cards. I can group agents and skills on a board or trace their dependencies in a graph.</span></p>
+              <div class="project-links"><a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a></div>
+            </div>
+            <a class="project-preview" href="./assets/projects/aihome-board.png" aria-labelledby="aihome-image-label">
+              <img src="./assets/projects/aihome-board.png" width="837" height="787" alt="AIHome Agent Board" loading="lazy" decoding="async">
+              <span id="aihome-image-label" class="project-image-label"><span lang="zh-CN" data-copy="zh">查看 AIHome 看板原图，图中有四张智能体与技能卡片</span><span lang="en" data-copy="en">Open the original AIHome screenshot, showing four agent and skill cards on the board</span></span>
+            </a>
+          </article>
+
+          <article id="moneynote" class="project-row" aria-labelledby="moneynote-title">
+            <div class="project-copy">
+              <h3 id="moneynote-title" lang="en">MoneyNote</h3>
+              <p><span lang="zh-CN" data-copy="zh">输入「午餐花了 35」，应用会先在本机识别金额和类别，再请你确认入账。基础记账可以离线使用。导入账单时可以查重，已有记录也能备份和恢复。</span><span lang="en" data-copy="en">Type a lunch expense and the app uses local rules to suggest an amount and category before you confirm it. Basic entry works offline. Bill import includes duplicate detection, and records can be backed up and restored.</span></p>
+              <div class="project-links">
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/blob/6e98c059136f2eb70ff84e63f8e4c0caa0de1fec/public/sample-data.csv"><span lang="zh-CN" data-copy="zh">示例账单</span><span lang="en" data-copy="en">Sample ledger</span></a>
+              </div>
+            </div>
+            <a class="project-preview" href="./assets/projects/moneynote-home.png" aria-labelledby="moneynote-image-label">
+              <img src="./assets/projects/moneynote-home.png" width="1633" height="921" alt="MoneyNote" loading="lazy" decoding="async">
+              <span id="moneynote-image-label" class="project-image-label"><span lang="zh-CN" data-copy="zh">查看 MoneyNote 记账原图，演示用自然语言记录午餐和交通支出</span><span lang="en" data-copy="en">Open the original MoneyNote screenshot showing natural-language lunch and transit entries</span></span>
+            </a>
+          </article>
+
+          <article id="rigui" class="project-row" aria-labelledby="rigui-title">
+            <div class="project-copy">
+              <h3 id="rigui-title"><span lang="zh-CN" data-copy="zh">日规 Rigui</span><span lang="en" data-copy="en">Rigui</span></h3>
+              <p><span lang="zh-CN" data-copy="zh">日规把一句日程描述变成日历上的安排。接入自选 AI 服务后可以用自然语言创建日程。应用在本机保存记录、检查时间冲突，还可以导出 ICS 文件。</span><span lang="en" data-copy="en">Rigui turns a scheduling request into a calendar entry using an AI provider of your choice. It stores events on the device, checks for conflicts, and exports them in ICS format.</span></p>
+              <div class="project-links"><a class="text-link outward" href="https://github.com/Justin-Ju-0413/rigui"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a></div>
+            </div>
+            <a class="project-preview" href="./assets/projects/rigui-month.png" aria-labelledby="rigui-image-label">
+              <img src="./assets/projects/rigui-month.png" width="393" height="852" alt="Rigui" loading="lazy" decoding="async">
+              <span id="rigui-image-label" class="project-image-label"><span lang="zh-CN" data-copy="zh">查看日规手机月历原图，含按月切换和添加日程入口</span><span lang="en" data-copy="en">Open the original Rigui mobile month view with month navigation and an add-event button</span></span>
+            </a>
+          </article>
+
+          <article id="windows-rocm" class="project-row project-row-text" aria-labelledby="windows-rocm-title">
+            <div class="project-copy">
+              <h3 id="windows-rocm-title"><span lang="zh-CN" data-copy="zh">Windows ROCm 工作流工具包</span><span lang="en" data-copy="en">ComfyUI workflows on Windows ROCm</span></h3>
+              <p><span lang="zh-CN" data-copy="zh">我整理了 AMD 显卡上安装 ComfyUI、验证工作流和复查输出的步骤。在 RX 9070 XT 16 GB 上，Flux 4B 以 512 × 512 像素、4 步采样生成图像。首次冷运行用时 22.22 秒，随后两次热运行分别为 3.05 和 3.04 秒。</span><span lang="en" data-copy="en">I documented how to install ComfyUI, validate workflows and check outputs on AMD hardware. On an RX 9070 XT with 16 GB of VRAM, a 512 × 512 Flux 4B image at four sampling steps took 22.22 seconds on a cold run. The next two warm runs took 3.05 and 3.04 seconds.</span></p>
+              <div class="project-links">
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/comfyui-amd-rocm-kit"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/comfyui-amd-rocm-kit/blob/be49edad9cbaae166d30157c55c01a12ef32536a/docs/BENCHMARKS.md"><span lang="zh-CN" data-copy="zh">硬件与实测记录</span><span lang="en" data-copy="en">Hardware and benchmarks</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article id="aiusagetracker" class="project-row" aria-labelledby="aiusagetracker-title">
+            <div class="project-copy">
+              <h3 id="aiusagetracker-title" lang="en">AIUsageTracker Desktop</h3>
+              <p><span lang="zh-CN" data-copy="zh">我在 rygel 的 AIUsageTracker v2.4.6 上制作了 Windows 桌面面板、Codex 离线用量对账和便携包。面板分别显示读数和更新时间，方便追查本地记录与采集历史之间的差额。截图使用合成示例数据。</span><span lang="en" data-copy="en">I added a Windows dashboard, offline Codex usage reconciliation, and portable packaging to rygel’s AIUsageTracker v2.4.6. Separate timestamps help explain differences between local readings and collection history. The screenshot uses synthetic data.</span></p>
+              <div class="project-links">
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop"><span lang="zh-CN" data-copy="zh">桌面版项目</span><span lang="en" data-copy="en">Desktop project</span></a>
+                <a class="text-link outward" href="https://github.com/rygel/AIUsageTracker/releases/tag/v2.4.6"><span lang="zh-CN" data-copy="zh">上游版本</span><span lang="en" data-copy="en">Upstream release</span></a>
+              </div>
+            </div>
+            <a class="project-preview" href="./assets/projects/aiusagetracker-dashboard.png" aria-labelledby="aiusagetracker-image-label">
+              <img src="./assets/projects/aiusagetracker-dashboard.png" width="460" height="850" alt="AIUsageTracker Desktop" loading="lazy" decoding="async">
+              <span id="aiusagetracker-image-label" class="project-image-label"><span lang="zh-CN" data-copy="zh">查看 Windows 用量面板的合成数据演示原图</span><span lang="en" data-copy="en">Open the original Windows usage dashboard showing synthetic demo data</span></span>
+            </a>
+          </article>
+
+          <article id="project-history" class="project-row project-row-text" aria-labelledby="project-history-title">
+            <div class="project-copy">
+              <h3 id="project-history-title"><span lang="zh-CN" data-copy="zh">早期工具与硬件集成</span><span lang="en" data-copy="en">Earlier tools and hardware integration</span></h3>
+              <p><span lang="zh-CN" data-copy="zh">我先后用 skillhub 登记技能、用 skill-sync 在不同智能体工具之间同步技能，并用 ccswitch-usage-widget 做用量悬浮窗。这三个仓库已归档，相关功能现在集中在 AIHome。</span><span lang="en" data-copy="en">I used skillhub to register skills, skill-sync to share them across agent tools, and ccswitch-usage-widget for a floating usage display. Those three repositories are now archived. AIHome brings the related features together.</span></p>
+              <div class="project-links">
+                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skillhub">skillhub</a>
+                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skill-sync">skill-sync</a>
+                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/ccswitch-usage-widget">ccswitch-usage-widget</a>
+              </div>
+              <p><span lang="zh-CN" data-copy="zh">硬件方面，我在上游蜂鸟 E203 的派生仓库中做 SoC 集成，自己的协处理器与板测记录放在加速器项目里。</span><span lang="en" data-copy="en">For hardware integration I worked in a fork of the Hummingbird E203 SoC. My coprocessor design and FPGA verification records live in the accelerator project.</span></p>
+              <div class="project-links">
+                <a class="text-link" href="./index.html#capstone"><span lang="zh-CN" data-copy="zh">协处理器与板测</span><span lang="en" data-copy="en">Coprocessor and FPGA tests</span></a>
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/e203_hbirdv2"><span lang="zh-CN" data-copy="zh">E203 集成分支</span><span lang="en" data-copy="en">E203 integration fork</span></a>
+                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/Justin-Ju-0413/blob/c646f82379bbf9b71366b89a1a4ed1dc7c76c4ed/README.md"><span lang="zh-CN" data-copy="zh">GitHub 项目总览</span><span lang="en" data-copy="en">GitHub project overview</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="archive-section" id="learning" aria-labelledby="learning-title">
+          <h2 class="archive-section-title" id="learning-title"><span data-copy="zh" lang="zh-CN">课程与校园</span><span data-copy="en" lang="en">Coursework &amp; campus</span></h2>
+          <article class="archive-entry" id="super-resolution">
+            <div class="archive-date"><time datetime="2026-09"><span data-copy="zh" lang="zh-CN">2026.09</span><span data-copy="en" lang="en">Sep 2026</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">在第二台 GPU 上复现图像超分辨率</span><span data-copy="en" lang="en">Reproducing super-resolution on a second GPU</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在 EE5438 团队项目中，我负责用 RX 9070 XT 和 ROCm 独立复现 DIV2K 图像的二倍超分辨率实验。我与使用 RTX 5070 的队友对齐训练、裁边和逐图评测协议。在 80 张内部验证图像上，双三次插值和三种学习方法的平均峰值信噪比（PSNR）在两台设备上相差均小于 0.02 dB。</span><span data-copy="en" lang="en">For our EE5438 team project, I independently reproduced 2× super-resolution on DIV2K using an RX 9070 XT with ROCm. My teammate used an RTX 5070. We matched training, border cropping, and per-image evaluation. On 80 internal validation images, mean peak signal-to-noise ratio (PSNR) differed by less than 0.02 dB across devices for bicubic interpolation and each of three learned methods.</span></p>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">一个复现结果</span><span data-copy="en" lang="en">One reproduced result</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">三种学习方法各用三个随机种子训练。D2 模型在我的设备上获得 33.8297 ± 0.0046 dB，队友记录的是 33.8371 ± 0.0146 dB。</span><span data-copy="en" lang="en">Each learned method was trained with three seeds. D2 reached 33.8297 ± 0.0046 dB on my device, compared with 33.8371 ± 0.0146 dB in my teammate’s run.</span></p>
+              </details>
+            </div>
+          </article>
+          <article class="archive-entry" id="flowers">
+            <div class="archive-date"><time datetime="2026-10"><span data-copy="zh" lang="zh-CN">2026.10</span><span data-copy="en" lang="en">Oct 2026</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">Flowers-17：预训练改变了多少个预测？</span><span data-copy="en" lang="en">Flowers-17: how many more flowers did transfer learning classify correctly?</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在同一份 Flowers-17 划分上比较随机初始化与 ImageNet 迁移学习。用 1,020 张图训练后，两条路线在 340 张评估图像上分别正确分类 325 张和 335 张。这 340 张图也用于选择模型，因此这组数字描述的是选模集表现。</span><span data-copy="en" lang="en">I compared training from random initialization with ImageNet transfer learning on the same Flowers-17 split. After training on 1,020 images, the selected models correctly classified 325 and 335 of the 340 evaluation images respectively. I used those same 340 images for model selection, so these scores describe selection-set performance.</span></p>
+            </div>
+          </article>
+          <article class="archive-entry" id="campus-writing">
+            <div class="archive-date"><time datetime="2025-07-12"><span data-copy="zh" lang="zh-CN">2025.07.12</span><span data-copy="en" lang="en">12 Jul 2025</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">从微电子看新能源转型</span><span data-copy="en" lang="en">An undergraduate perspective on the energy transition</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">大三时，我为铭诚书院写了一篇节目观后感，从微电子学生的角度讨论功率半导体、传感器和边缘计算。我关心的是，充电设施和新能源设备对器件、测量与控制提出了什么要求。</span><span data-copy="en" lang="en">In my third year at SCUT, I wrote a reflection for Mingcheng College on the power semiconductors, sensors, and edge computing behind the energy transition. I considered what charging infrastructure and energy equipment demand of individual devices, measurement, and control.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://www2.scut.edu.cn/mcsy/2025/1107/c29842a608237/page.htm"><span data-copy="zh" lang="zh-CN">阅读书院刊出的署名文章</span><span data-copy="en" lang="en">Read the signed article in Chinese</span></a></div>
+            </div>
+          </article>
+          <article class="archive-entry" id="iot">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2024.03–06</span><span data-copy="en" lang="en">Mar–Jun 2024</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">ESP32 与 4G 远程控制</span><span data-copy="en" lang="en">An ESP32 remote-control subsystem over 4G</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在华工《电子系统设计》课程中，我带队搭建全栈物联网系统，负责技术方案和任务分配。我开发了基于 ESP32 的 4G 远程控制子系统，用 C 编写核心固件和传感器驱动，把设备端接入团队的系统。</span><span data-copy="en" lang="en">I led the full-stack IoT project in SCUT’s Electronic System Design course, planned the technical approach, and divided the work. I developed the ESP32-based 4G remote-control subsystem and wrote its core firmware and sensor drivers in C to connect the devices to our system.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://cityuhk-calas.github.io/author/justin-ju/"><span data-copy="zh" lang="zh-CN">CALAS 个人简介</span><span data-copy="en" lang="en">CALAS profile</span></a></div>
+            </div>
+          </article>
+          <article class="archive-entry" id="modeling-award">
+            <div class="archive-date"><time datetime="2023">2023</time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">“大湾区杯”金融数学建模</span><span data-copy="en" lang="en">Financial mathematical modelling in the Greater Bay Area Cup</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我与李昀致、单天宇组队代表华南理工大学参赛，获得第四届“大湾区杯”粤港澳金融数学建模竞赛本科组团队优胜奖。我们的名字列在获奖名单第 10 页。</span><span data-copy="en" lang="en">I represented SCUT on a three-person team in the fourth Greater Bay Area Cup financial mathematical modelling competition. Our team received an undergraduate merit award (优胜奖). The official list names all three members on page 10.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://www.tipdm.org/u/cms/www/202312/05205158xr0w.pdf#page=10"><span data-copy="zh" lang="zh-CN">竞赛获奖名单 · 第 10 页</span><span data-copy="en" lang="en">Official award list · page 10</span></a></div>
+            </div>
+          </article>
+          <article class="archive-entry" id="smart-dog-team">
+            <div class="archive-date"><time datetime="2023-04"><span data-copy="zh" lang="zh-CN">2023.04</span><span data-copy="en" lang="en">Apr 2023</span></time></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">Smart dog 团队项目</span><span data-copy="en" lang="en">The Smart dog team project</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">大一时，我和三位同学一起做了 Smart dog，在微电子学院工程导论实践教学成果展获得一等奖。</span><span data-copy="en" lang="en">Three classmates and I built Smart dog in our first year. We won first prize in the School of Microelectronics’ introductory engineering showcase.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://www2.scut.edu.cn/microelectronics/2023/0407/c20309a496841/page.htm"><span data-copy="zh" lang="zh-CN">查看学院报道</span><span data-copy="en" lang="en">Read the school report</span></a></div>
+            </div>
+          </article>
+          <article class="archive-entry" id="campus-media">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2022–2025</span><span data-copy="en" lang="en">2022–2025</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">海报、微电影与随队摄影</span><span data-copy="en" lang="en">Posters, short films, and field photography</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在学生创新俱乐部，我为 2023 年五四青年节和大创推介会设计海报。制作微电影时，我带领剧本组，把场景画成分镜，随后负责多机位素材的剪辑和调色。</span><span data-copy="en" lang="en">At the Student Innovation Club I designed posters for Youth Day and the student innovation project showcase in 2023. On our short film I led the writing team, storyboarded scenes, and directed post-production, including multicamera editing and colour grading.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">2023 年暑期，我随铭诚书院实践团到汕尾拍摄。次年跟随同学走访广州和深圳的科技企业，也担任了随队摄影。</span><span data-copy="en" lang="en">In summer 2023 I photographed a Mingcheng College field trip to Shanwei. The following year I documented student visits to technology companies in Guangzhou and Shenzhen.</span></p>
+              <div class="archive-links"><a class="text-link" href="./index.html#campus-images"><span data-copy="zh" lang="zh-CN">镜头里的校园</span><span data-copy="en" lang="en">Campus through my lens</span></a></div>
+            </div>
+          </article>
+          <article class="archive-entry" id="student-honors">
+            <div class="archive-date"><span data-copy="zh" lang="zh-CN">2022–2024</span><span data-copy="en" lang="en">2022–2024</span></div>
+            <div class="archive-entry-content">
+              <h3><span data-copy="zh" lang="zh-CN">学生工作与个人荣誉</span><span data-copy="en" lang="en">Student leadership and recognition</span></h3>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在华工期间，我担任微电子二班班长，并负责学生创新俱乐部资讯传媒部。2022、2023 年获校优秀共青团员，2022–2023 学年获铭诚书院优秀学生干部。学校的 2023 年度表彰公示在第 24 页列有我的名字。</span><span data-copy="en" lang="en">At SCUT I served as class representative for Microelectronics Class 2 and headed the Student Innovation Club’s media team. I was recognized as an Outstanding Communist Youth League Member in 2022 and 2023 and as an Outstanding Student Leader of Mingcheng College in 2022–23. Page 24 of the university’s 2023 list records my name.</span></p>
+              <div class="archive-links"><a class="text-link" href="https://www2.scut.edu.cn/_upload/article/files/db/2f/da7979704ed2bd3f8f30da1d2a90/50cb242e-94e0-4075-ae97-e8af354b293c.pdf#page=24"><span data-copy="zh" lang="zh-CN">校方公示 · 第 24 页</span><span data-copy="en" lang="en">University award list · page 24</span></a>
+              <a class="text-link" href="./index.html#honors"><span data-copy="zh" lang="zh-CN">个人荣誉</span><span data-copy="en" lang="en">Honors on the homepage</span></a></div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <footer class="archive-footer">
+      <a class="text-link" href="./index.html"><span data-copy="zh" lang="zh-CN">返回首页</span><span data-copy="en" lang="en">Back to home</span></a>
+      <a class="text-link" href="#top"><span data-copy="zh" lang="zh-CN">回到页首 ↑</span><span data-copy="en" lang="en">Back to top ↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>
