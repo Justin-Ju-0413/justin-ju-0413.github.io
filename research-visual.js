@@ -18,12 +18,17 @@
   }
   options.hidden = false;
 
-  function revealLinkedStudy() {
-    if (location.hash === "#state-placement") {
-      study.closest("details").open = true;
-      study.scrollIntoView({ block: "start" });
-    }
+  function revealLinkedRecord() {
+    if (location.hash !== "#state-placement" && location.hash !== "#board-log") return;
+    const target = document.getElementById(location.hash.slice(1));
+    target.closest("details").open = true;
+    target.scrollIntoView({ block: "start" });
   }
-  window.addEventListener("hashchange", revealLinkedStudy);
-  revealLinkedStudy();
+  for (const link of document.querySelectorAll('a[href="#state-placement"], a[href="#board-log"]')) {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) revealLinkedRecord();
+    });
+  }
+  window.addEventListener("hashchange", revealLinkedRecord);
+  revealLinkedRecord();
 })();

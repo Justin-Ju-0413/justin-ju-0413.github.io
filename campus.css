@@ -104,29 +104,18 @@
 #campus-images-title { font-size: clamp(2.15rem, 4.6vw, 4.9rem); line-height: 1.18; font-weight: 600; }
 #campus-images-title + p { margin-top: .72em; font-size: 1.1em; line-height: 1.55; }
 
-.campus-photo-space {
-  --corner: clamp(.7rem, 1.5vw, 1.6rem);
-  --ink-line: linear-gradient(#696156 0 0);
-  width: 100%;
-  aspect-ratio: 3.6;
-  margin-block: clamp(1.45rem, 3.3vw, 3.5rem) clamp(1.15rem, 2.2vw, 2.4rem);
-  background:
-    var(--ink-line) left top / var(--corner) 1px,
-    var(--ink-line) left top / 1px var(--corner),
-    var(--ink-line) right top / var(--corner) 1px,
-    var(--ink-line) right top / 1px var(--corner),
-    var(--ink-line) left bottom / var(--corner) 1px,
-    var(--ink-line) left bottom / 1px var(--corner),
-    var(--ink-line) right bottom / var(--corner) 1px,
-    var(--ink-line) right bottom / 1px var(--corner);
-  background-repeat: no-repeat;
-}
 .campus-stories {
   display: flex;
   flex-wrap: wrap;
   align-items: start;
   gap: .65rem clamp(1.25rem, 4vw, 4.25rem);
+  margin-block: 1em 1.5em;
 }
+.campus-essay { border-inline-start: 2px solid var(--oxide); padding-inline-start: 1em; }
+.campus-essay time { color: #55514a; font-size: .88em; }
+.campus-essay h4 { margin: .3em 0; font-size: 1.22em; font-weight: 500; }
+.campus-essay p { max-width: 65ch; }
+.campus-essay a { display: inline-block; margin-top: .45em; }
 .campus-stories .campus-detail { margin: 0; max-width: 100%; }
 .campus-stories .campus-detail[open] { flex: 1 1 min(100%, 19rem); }
 .campus-stories summary {
@@ -179,7 +168,6 @@
   .chapter-record-heading h3 { border: 0; padding: 0; }
   #campus-images-title { font-size: clamp(1.75rem, 7.1vw, 2.55rem); }
   #campus-images-title + p { font-size: 1em; margin-top: .6em; }
-  .campus-photo-space { height: clamp(4.4rem, 18vw, 7.6rem); margin-block: 1.3rem .8rem; }
   .campus-stories { gap: .4rem 1.3rem; }
   .campus-stories .campus-detail[open] { flex-basis: 100%; }
 }

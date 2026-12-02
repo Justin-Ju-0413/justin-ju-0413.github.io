@@ -1,0 +1,59 @@
+.board-samples,
+.board-log {
+  grid-column: 1 / -1;
+  width: min(100%, 34rem);
+  min-width: 0;
+}
+
+.board-samples { margin: 1.1em 0 .4em; }
+.board-samples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-block: .2rem;
+  background: black;
+  image-rendering: pixelated;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+.board-samples figcaption,
+.board-log caption {
+  color: #55514a;
+  font-size: .83em;
+  line-height: 1.5;
+  text-align: start;
+}
+.board-samples figcaption { margin-top: .5em; }
+
+.board-log {
+  margin-block: .5em .25em;
+  border-bottom: 1px solid var(--rule);
+}
+.board-log > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .4em .2em .4em 0;
+  color: var(--oxide);
+  font-size: .92em;
+}
+.board-log .chevron { width: .55em; }
+.board-log table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: .89em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.board-log caption { padding-block: .4em .75em; font-size: 1em; }
+.board-log th, .board-log td {
+  border-bottom: 1px solid var(--rule);
+  padding: .35em .25em;
+  font-weight: 400;
+  text-align: center;
+}
+.board-log th:first-child { padding-inline-start: 0; text-align: start; }
+.board-log thead th { border-bottom-color: var(--ink); font-weight: 600; }
+.board-log > .text-link { display: inline-block; margin-block: .6em .8em; font-size: .86em; }

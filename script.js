@@ -6,6 +6,9 @@
   const title = document.querySelector("title");
   const chineseTitle = title.textContent;
   const englishTitle = title.dataset.en;
+  const translatedImages = Array.from(document.querySelectorAll("img[data-alt-en]"), image => ({
+    image, chinese: image.alt, english: image.dataset.altEn
+  }));
   const pageLinks = [...document.links].filter(link =>
     /^(?:\.\/)?(?:index|archive)\.html(?:[?#]|$)/.test(link.getAttribute("href"))
   );
@@ -65,8 +68,9 @@
     const bounds = chapter.getBoundingClientRect();
     let nextEntry;
     if (bounds.top <= readingLine && bounds.bottom > readingLine) {
-      nextEntry = entries[0];
       for (const entry of entries) {
+        if (entry.record.hidden) continue;
+        nextEntry ??= entry;
         if (entry.record.getBoundingClientRect().top > readingLine) break;
         nextEntry = entry;
       }
@@ -99,6 +103,7 @@
 
     document.documentElement.lang = lang;
     document.title = english ? englishTitle : chineseTitle;
+    for (const item of translatedImages) item.image.alt = english ? item.english : item.chinese;
     if (description) description.content = english ? description.dataset.en : chineseDescription;
     for (const button of languageButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.locale === language));
