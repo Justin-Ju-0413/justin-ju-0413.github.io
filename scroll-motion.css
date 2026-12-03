@@ -1,13 +1,40 @@
-.route-pulse, .cover-plates, .cover-signal { display: none; }
+.route-pulse, .cover-assembly { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .board-strip.has-scroll-cursor { position: relative; }
+  .board-strip.has-scroll-cursor::after {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 10%;
+    border: 1.5px solid var(--oxide);
+    border-radius: .2rem;
+    background: color-mix(in srgb, var(--oxide) 12%, transparent);
+    box-shadow: 0 0 .5rem color-mix(in srgb, var(--oxide) 16%, transparent);
+    pointer-events: none;
+    transform: translateX(calc(var(--board-step, 0) * 100%));
+  }
+
+  @media (pointer: coarse) {
+    .home-page .hardware-case:has(.has-scroll-cursor) { scroll-snap-align: none; }
+  }
+
+  .state-cycles.is-motion-in-view .state-cycle-row strong,
+  .state-cycles.is-motion-in-view + .state-result strong {
+    border-radius: .15rem;
+    animation: cycle-accent .95s ease-out both;
+  }
+  .state-cycles.is-motion-in-view [data-series="resident"] strong { animation-delay: 140ms; }
+  .state-cycles.is-motion-in-view + .state-result strong { animation-delay: 320ms; }
+
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 32%) {
     .profile-cover { view-timeline-name: --cover-leave; }
     .state-route { view-timeline-name: --state-travel; }
-    .board-strip { view-timeline-name: --board-inputs; }
     .software-figure { view-timeline-name: --project-enter; }
 
-    .profile-cover, .state-route, .board-strip, .software-figure {
+    .profile-cover, .state-route, .software-figure {
       view-timeline-inset: calc(var(--mast-inset) + var(--mast-height)) 0px;
     }
 
@@ -18,11 +45,17 @@
       overflow: clip;
     }
 
-    .cover-plates, .cover-plate, .cover-signal {
+    .cover-assembly, .cover-plates, .cover-plate, .cover-signal {
       display: block;
       position: absolute;
       inset: 0;
       pointer-events: none;
+    }
+
+    .cover-assembly {
+      animation: cover-frame auto linear both;
+      animation-timeline: --cover-leave;
+      animation-range: exit 0px exit var(--cover-join-distance);
     }
 
     .cover-plates {
@@ -32,12 +65,12 @@
     }
 
     .cover-plate, .cover-signal {
-      animation: cover-join auto ease-out both;
+      animation: cover-join auto linear both;
       animation-timeline: --cover-leave;
       animation-range: exit 0px exit var(--cover-join-distance);
     }
 
-    .cover-plate--right, .cover-signal { --cover-offset: 8%; }
+    .cover-plate--right, .cover-signal { --cover-offset: 20%; }
 
     /* Each plate uses its own unobscured strip of the original texture.
        Stretch the strip across the plate while preserving its row spacing. */
@@ -57,7 +90,7 @@
     }
 
     .cover-plate--left {
-      --cover-offset: -8%;
+      --cover-offset: -20%;
       --cover-plate-left: 11.8%;
       --cover-plate-top: .007;
       --cover-plate-height: .676;
@@ -116,22 +149,6 @@
       animation-range: entry 0% cover 32%;
     }
 
-    .board-strip { position: relative; }
-    .board-strip::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      inline-size: 10%;
-      border: 1px solid var(--oxide);
-      border-radius: .2rem;
-      background: color-mix(in srgb, var(--oxide) 7%, transparent);
-      pointer-events: none;
-      animation: board-input-order auto linear both;
-      animation-timeline: --board-inputs;
-      animation-range: entry 10% cover 37%;
-    }
-
     .software-image > img {
       animation: project-arrival auto ease-out both;
       animation-timeline: --project-enter;
@@ -152,8 +169,16 @@
   }
 }
 
+/* Fit both separated plates inside the image frame before they overlap. */
+@keyframes cover-frame {
+  from { transform: scale(.82); }
+  28% { transform: scale(.86); }
+  76%, to { transform: scale(1); }
+}
+
 @keyframes cover-join {
   from { transform: translateX(var(--cover-offset)); }
+  28% { transform: translateX(calc(var(--cover-offset) * .86)); }
   76%, to { transform: translateX(0); }
 }
 
@@ -182,15 +207,12 @@
   to { stroke-dashoffset: -1; }
 }
 
-@keyframes board-input-order {
-  0% { opacity: 0; transform: translateX(0); }
-  6% {
-    opacity: 1;
-    transform: translateX(0);
-    animation-timing-function: steps(9, jump-end);
+@keyframes cycle-accent {
+  0%, 100% { background-color: transparent; text-shadow: none; }
+  38% {
+    background-color: color-mix(in srgb, var(--oxide) 14%, transparent);
+    text-shadow: 0 0 .5rem color-mix(in srgb, var(--oxide) 28%, transparent);
   }
-  92% { opacity: 1; transform: translateX(900%); }
-  100% { opacity: 0; transform: translateX(900%); }
 }
 
 @keyframes project-arrival {
