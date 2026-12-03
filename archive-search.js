@@ -2,6 +2,8 @@
   const search = document.querySelector(".archive-search");
   const input = document.querySelector("#archive-query");
   const clear = document.querySelector("#clear-query");
+  const navigation = document.querySelector(".archive-nav");
+  const empty = document.querySelector(".archive-empty");
   const countZh = search.querySelector('[role="status"] [data-copy="zh"]');
   const countEn = search.querySelector('[role="status"] [data-copy="en"]');
 
@@ -13,7 +15,9 @@
     const category = section.querySelector("h2").textContent;
     const records = Array.from(section.querySelectorAll("article"), article => {
       const overview = article.cloneNode(true);
-      overview.querySelectorAll("details").forEach(detail => detail.remove());
+      for (const detail of overview.querySelectorAll("details")) {
+        detail.replaceWith(detail.querySelector("summary")?.textContent || "");
+      }
       return {
         article,
         detail: article.querySelector("details"),
@@ -47,8 +51,11 @@
         }
       }
       section.hidden = link.hidden = !visible;
+      link.querySelector(".category-count").textContent = visible;
       matches += visible;
     }
+    navigation.hidden = !matches;
+    empty.hidden = Boolean(matches);
     clear.hidden = !input.value;
     if (!words.length) {
       countZh.textContent = `${total} 条记录`;

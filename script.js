@@ -12,6 +12,107 @@
   const pageLinks = [...document.links].filter(link =>
     /^(?:\.\/)?(?:index|archive)\.html(?:[?#]|$)/.test(link.getAttribute("href"))
   );
+  const masthead = document.querySelector(".masthead");
+  const directory = masthead.querySelector(".site-directory");
+  const groups = [...directory.querySelectorAll(".nav-group")];
+  const compact = window.matchMedia("(max-width: 880px), (max-height: 480px)");
+
+  function setNavigationLayout() {
+    directory.open = !compact.matches;
+    for (const group of groups) group.open = compact.matches;
+  }
+
+  function closeNavigation(restoreFocus = false) {
+    if (compact.matches) {
+      if (!directory.open) return;
+      directory.open = false;
+      if (restoreFocus) directory.querySelector("summary").focus({ preventScroll: true });
+    } else {
+      const openGroup = groups.find(group => group.open);
+      if (!openGroup) return;
+      openGroup.open = false;
+      if (restoreFocus) openGroup.querySelector("summary").focus({ preventScroll: true });
+    }
+  }
+
+  setNavigationLayout();
+  masthead.classList.add("nav-ready");
+  compact.addEventListener("change", () => {
+    const hadFocus = directory.contains(document.activeElement);
+    setNavigationLayout();
+    if (hadFocus) {
+      const control = compact.matches ? directory : groups[0];
+      control.querySelector("summary").focus({ preventScroll: true });
+    }
+  });
+  directory.addEventListener("toggle", () => {
+    if (compact.matches && directory.open) {
+      for (const group of groups) group.open = true;
+    }
+  });
+  for (const group of groups) {
+    group.addEventListener("toggle", () => {
+      if (compact.matches || !group.open) return;
+      for (const other of groups) if (other !== group) other.open = false;
+    });
+    group.querySelector("summary").addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown" || compact.matches) return;
+      event.preventDefault();
+      group.open = true;
+      group.querySelector("a").focus();
+    });
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    closeNavigation(true);
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!directory.contains(event.target)) closeNavigation(directory.contains(document.activeElement));
+  });
+  masthead.addEventListener("focusout", event => {
+    if (event.relatedTarget && !directory.contains(event.relatedTarget)) closeNavigation();
+    if (!compact.matches) {
+      const group = event.target.closest(".nav-group");
+      if (group && event.relatedTarget && !group.contains(event.relatedTarget)) group.open = false;
+    }
+  });
+  directory.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    closeNavigation();
+    if (!link.getAttribute("href").startsWith("#")) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (target.closest("[hidden]")) {
+      const search = document.getElementById("archive-query");
+      if (search?.value) {
+        search.value = "";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+    if (link.hash === location.hash) requestAnimationFrame(focusFragment);
+  });
+
+  function focusFragment() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || target.closest("[hidden]")) return;
+    if (target === document.body) {
+      masthead.querySelector(".site-signature").focus({ preventScroll: true });
+    } else {
+      let folded = target.closest("details:not([open])");
+      while (folded) {
+        folded.open = true;
+        folded = folded.parentElement?.closest("details:not([open])");
+      }
+      if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  window.addEventListener("hashchange", () => {
+    closeNavigation();
+    requestAnimationFrame(focusFragment);
+  });
 
   function textBounds(element) {
     const language = document.documentElement.lang === "en" ? "en" : "zh";
@@ -26,15 +127,14 @@
     const distanceToBottom = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
     if (distanceToBottom <= 8) return { atBottom: true };
 
-    const header = document.querySelector(".masthead");
-    const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+    const headerBottom = Math.max(0, masthead.getBoundingClientRect().bottom);
     const readingLine = Math.max(headerBottom, window.innerHeight * 0.2);
     const anchors = document.querySelectorAll(
       "main :is(h1, h2, h3, h4, p, li, summary, figure, table, .archive-entry, .project-row, .chapter-record, [data-reading-anchor])"
     );
     let nearest = null;
     for (const element of anchors) {
-      if (element.closest(".chapter-rail, .archive-nav, [data-copy], [hidden], details:not([open]) > :not(summary)")) continue;
+      if (element.closest(".archive-nav, [data-copy], [hidden], details:not([open]) > :not(summary)")) continue;
       const rect = textBounds(element);
       if (!rect.height || rect.bottom <= headerBottom || rect.top >= window.innerHeight) continue;
 
@@ -49,14 +149,12 @@
     return nearest;
   }
 
-  // Native fragment links handle jumps, focus and browser history. The rail
-  // follows the record that has reached the reading line below the masthead.
-  const chapter = document.querySelector("#scut, #archive");
-  const masthead = document.querySelector(".masthead");
-  const entries = Array.from(chapter.querySelectorAll(":is(.chapter-nav, .archive-nav) a[href^='#']"), link => ({
+  // The archive rail follows the section at the reading line below the masthead.
+  const chapter = document.getElementById("archive");
+  const entries = Array.from(document.querySelectorAll(".archive-nav a[href^='#']"), link => ({
     link,
     record: document.getElementById(link.hash.slice(1))
-  }));
+  })).filter(entry => entry.record);
   let currentEntry;
   let framePending = false;
 
@@ -64,6 +162,7 @@
     framePending = false;
     const header = masthead.getBoundingClientRect();
     masthead.classList.toggle("is-pinned", header.top <= 0);
+    if (!chapter) return;
     const readingLine = header.bottom + Math.min(96, window.innerHeight * 0.12);
     const bounds = chapter.getBoundingClientRect();
     let nextEntry;
@@ -91,6 +190,11 @@
   window.addEventListener("resize", scheduleChapterUpdate);
   window.addEventListener("pageshow", scheduleChapterUpdate);
   if ("ResizeObserver" in window) {
+    const headerLayout = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--mast-height", masthead.offsetHeight + "px");
+      scheduleChapterUpdate();
+    });
+    headerLayout.observe(masthead);
     const chapterLayout = new ResizeObserver(scheduleChapterUpdate);
     chapterLayout.observe(document.body);
     for (const entry of entries) chapterLayout.observe(entry.record);
@@ -152,10 +256,12 @@
   const returning = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
   const initialLanguage = returning && stored ? stored : (linkLanguage ?? stored ?? "zh");
   setLanguage(initialLanguage);
+  if (location.hash && !returning) requestAnimationFrame(focusFragment);
   if (returning && stored) updateLanguageURL(stored);
 
   for (const button of languageButtons) {
     button.addEventListener("click", () => {
+      closeNavigation();
       setLanguage(button.dataset.locale);
       try {
         localStorage.setItem(preferenceKey, button.dataset.locale);

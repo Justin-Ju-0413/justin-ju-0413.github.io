@@ -2,33 +2,63 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="巨嘉兴（Jiaxing Ju / Justin JU）的研究与作品。浏览 RISC-V 与 FPGA 实验、软件作品、课程研究和校园写作。" data-en="Explore Jiaxing Ju’s RISC-V and FPGA experiments, software projects, course research, and writing at SCUT and CityUHK.">
-  <meta name="theme-color" content="#f7f5f2">
+  <meta name="theme-color" content="#f7f5f0">
   <title data-en="Research &amp; project archive · Justin JU">研究与作品档案 · Justin JU</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=20261202d">
-  <link rel="stylesheet" href="./archive.css?v=20261202f">
-  <script src="./script.js?v=20261202f" defer></script>
-  <script src="./archive-search.js" defer></script>
+  <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
+  <link rel="stylesheet" href="./styles.css?v=20261203-responsive">
+  <link rel="stylesheet" href="./archive.css?v=20261203-responsive">
+  <link rel="stylesheet" href="./navigation.css?v=20261203-responsive">
+  <script src="./script.js?v=20261203-responsive" defer></script>
+  <script src="./archive-search.js?v=20261203-spacing" defer></script>
   <noscript><style>.masthead .languages { display: none; }</style></noscript>
 </head>
 <body class="archive-page" id="top">
   <div class="sheet">
     <header class="masthead">
-      <a class="signature" href="./index.html" lang="en">Justin JU</a>
-      <nav class="masthead-nav">
-        <a class="notes-link" href="./index.html"><span data-copy="zh" lang="zh-CN">首页</span><span data-copy="en" lang="en">Home</span></a>
-        <a class="notes-link" href="#top" aria-current="page">
-          <span data-copy="zh" lang="zh-CN"><span class="archive-nav-prefix">研究与作品</span>档案</span>
-          <span data-copy="en" lang="en"><span class="archive-nav-prefix">Research &amp; project </span><span class="archive-nav-long-end">archive</span><span class="archive-nav-short-end">Archive</span></span>
-        </a>
-        <div class="languages" role="group" aria-label="语言 / Language">
-          <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="true">中文</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
-        </div>
+      <a class="site-signature" href="./index.html" lang="en">
+        <img class="site-mark" src="./assets/site-mark.webp" width="56" height="50" alt="">
+        <span>Justin JU</span>
+      </a>
+      <nav class="site-navigation" aria-label="站点导航 / Site navigation">
+        <details class="site-directory">
+          <summary class="directory-toggle"><span lang="zh-CN" data-copy="zh">目录</span><span lang="en" data-copy="en">Menu</span></summary>
+          <div class="nav-groups">
+            <details class="nav-group" open>
+              <summary><span lang="zh-CN" data-copy="zh">研究</span><span lang="en" data-copy="en">Research</span></summary>
+              <ul class="nav-options">
+                <li><a href="./index.html#state-placement"><span lang="zh-CN" data-copy="zh">两步解码实验</span><span lang="en" data-copy="en">Two-step decode experiment</span></a></li>
+                <li><a href="#bert"><span lang="zh-CN" data-copy="zh">BERT FFN 计时</span><span lang="en" data-copy="en">Timing the BERT FFN</span></a></li>
+                <li><a href="#research"><span lang="zh-CN" data-copy="zh">全部研究笔记</span><span lang="en" data-copy="en">All research notes</span></a></li>
+              </ul>
+            </details>
+            <details class="nav-group" open>
+              <summary><span lang="zh-CN" data-copy="zh">作品</span><span lang="en" data-copy="en">Projects</span></summary>
+              <ul class="nav-options">
+                <li><a href="./index.html#capstone"><span lang="zh-CN" data-copy="zh">RISC-V 与 FPGA</span><span lang="en" data-copy="en">RISC-V and FPGA</span></a></li>
+                <li><a href="./index.html#software"><span lang="zh-CN" data-copy="zh">软件作品</span><span lang="en" data-copy="en">Software projects</span></a></li>
+                <li><a href="#engineering"><span lang="zh-CN" data-copy="zh">全部工程项目</span><span lang="en" data-copy="en">All engineering projects</span></a></li>
+              </ul>
+            </details>
+            <details class="nav-group" open>
+              <summary><span lang="zh-CN" data-copy="zh">经历</span><span lang="en" data-copy="en">Background</span></summary>
+              <ul class="nav-options">
+                <li><a href="./index.html#about"><span lang="zh-CN" data-copy="zh">关于我</span><span lang="en" data-copy="en">About me</span></a></li>
+                <li><a href="#learning"><span lang="zh-CN" data-copy="zh">校园与写作</span><span lang="en" data-copy="en">Campus and writing</span></a></li>
+                <li><a href="#student-honors"><span lang="zh-CN" data-copy="zh">荣誉记录</span><span lang="en" data-copy="en">Honours</span></a></li>
+                <li><a href="./index.html#contact"><span lang="zh-CN" data-copy="zh">联系</span><span lang="en" data-copy="en">Contact</span></a></li>
+              </ul>
+            </details>
+            <a class="nav-archive" href="#top" aria-current="page"><span lang="zh-CN" data-copy="zh">归档</span><span lang="en" data-copy="en">Archive</span></a>
+          </div>
+        </details>
       </nav>
+      <div class="languages" role="group" aria-label="语言 / Language">
+        <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </header>
     <main class="archive-layout" id="archive">
       <div class="archive-heading">
@@ -43,11 +73,12 @@
         </div>
       </div>
       <nav class="archive-nav" aria-label="档案目录 / Archive contents">
-        <a href="#research"><span data-copy="zh" lang="zh-CN">研究</span><span data-copy="en" lang="en">Research</span></a>
-        <a href="#engineering"><span data-copy="zh" lang="zh-CN">工程作品</span><span data-copy="en" lang="en">Engineering</span></a>
-        <a href="#learning"><span data-copy="zh" lang="zh-CN">课程与校园</span><span data-copy="en" lang="en">Courses &amp; campus</span></a>
+        <a href="#research"><span data-copy="zh" lang="zh-CN">研究</span><span data-copy="en" lang="en">Research</span><span class="category-count" aria-hidden="true">7</span></a>
+        <a href="#engineering"><span data-copy="zh" lang="zh-CN">工程作品</span><span data-copy="en" lang="en">Engineering</span><span class="category-count" aria-hidden="true">6</span></a>
+        <a href="#learning"><span data-copy="zh" lang="zh-CN">课程与校园</span><span data-copy="en" lang="en">Courses &amp; campus</span><span class="category-count" aria-hidden="true">11</span></a>
       </nav>
       <div class="archive-body" id="archive-records">
+        <p class="archive-empty" hidden><span data-copy="zh" lang="zh-CN">可以试试项目名、学校或年份，也可以清除搜索查看全部记录。</span><span data-copy="en" lang="en">Try a project, institution or year, or clear the search to see all records.</span></p>
         <section class="archive-section" id="research" aria-labelledby="research-title">
           <h2 class="archive-section-title" id="research-title"><span data-copy="zh" lang="zh-CN">研究</span><span data-copy="en" lang="en">Research</span></h2>
           <article class="archive-entry" id="nice">
@@ -55,14 +86,21 @@
             <div class="archive-entry-content">
               <h3><span data-copy="zh" lang="zh-CN">从 RISC-V 协处理器到片上暂存区</span><span data-copy="en" lang="en">From a RISC-V coprocessor to on-chip storage</span></h3>
               <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我把 4×4 INT8 乘加阵列通过 NICE 接入蜂鸟 E203。交付时，16 项 RTL 回归和 7 项软件驱动的整机仿真回归全部通过。</span><span data-copy="en" lang="en">I connected a 4×4 INT8 multiply–accumulate array to the Hummingbird E203 through NICE. The final design passed all 16 RTL regression tests and all seven software-driven full-system simulation tests.</span></p>
-              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">NICE 指令借用 <code>rs2</code> 字段传递向量索引，索引 0 恰好与零寄存器 x0 编码相同。当时的优化固件避开了这种情况。5 月 9 日，我修正译码和软件宏后，在 A7-100T 上运行 LeNet-5，十张指定 MNIST 图像的预测都与标签一致。</span><span data-copy="en" lang="en">The NICE instruction’s <code>rs2</code> field carries a vector index. Index zero shared its encoding with register x0, a case the optimised firmware happened to avoid. On 9 May, after correcting the decoder and software macros, I ran LeNet-5 on the A7-100T. All ten selected MNIST images matched their labels.</span></p>
-              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">同一块板上，我还用一个 3×3 INT8 卷积核处理 4×4 输入。CPU 参考实现用了 1,516 周期，加速路径用了 287 周期，两路的四个输出都与预期一致。</span><span data-copy="en" lang="en">On the same board, I also timed one 3×3 INT8 convolution kernel on a 4×4 input. The CPU reference took 1,516 cycles and the accelerator took 287. Both produced the four expected outputs.</span></p>
-              <div class="archive-links"><a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/env-baseline-2026-07-27/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/lenet5_uart_output.txt"><span data-copy="zh" lang="zh-CN">FPGA 串口记录</span><span data-copy="en" lang="en">FPGA serial log</span></a>
-              <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/BOARD_VERIFICATION.md"><span data-copy="zh" lang="zh-CN">译码修复与板测</span><span data-copy="en" lang="en">Decoder fix and board tests</span></a>
-              <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/CURRENT_STATE.md"><span data-copy="zh" lang="zh-CN">交付与仿真回归</span><span data-copy="en" lang="en">Delivery and simulation regressions</span></a>
-              <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/uart_output.txt"><span data-copy="zh" lang="zh-CN">卷积核板上计时</span><span data-copy="en" lang="en">On-board kernel timing</span></a></div>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">5 月 9 日，我在 A7-100T 上运行 LeNet-5，十张指定 MNIST 图像的预测都与标签一致。</span><span data-copy="en" lang="en">On 9 May I ran LeNet-5 on the A7-100T. Predictions for all ten selected MNIST images matched their labels.</span></p>
+              <div class="archive-links">
+                <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/env-baseline-2026-07-27/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/lenet5_uart_output.txt"><span data-copy="zh" lang="zh-CN">FPGA 串口记录</span><span data-copy="en" lang="en">FPGA serial log</span></a>
+                <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/CURRENT_STATE.md"><span data-copy="zh" lang="zh-CN">交付与仿真回归</span><span data-copy="en" lang="en">Delivery and simulation regressions</span></a>
+              </div>
               <details class="archive-disclosure">
-                <summary><span data-copy="zh" lang="zh-CN">后续原型验证了什么？</span><span data-copy="en" lang="en">What did the follow-up prototype verify?</span></summary>
+                <summary><span data-copy="zh" lang="zh-CN">译码修复、板上计时与 NICE v2 验证</span><span data-copy="en" lang="en">Decoder fix, board timings and NICE v2 tests</span></summary>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">NICE 指令借用 <code>rs2</code> 字段传递向量索引，索引 0 恰好与零寄存器 x0 编码相同。当时的优化固件避开了这种情况。我在板测前修正了译码和软件宏。</span><span data-copy="en" lang="en">The NICE instruction’s <code>rs2</code> field carries a vector index. Index zero shared its encoding with register x0, a case the optimised firmware happened to avoid. I corrected the decoder and software macros before testing on the board.</span></p>
+                <div class="archive-links">
+                  <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/BOARD_VERIFICATION.md"><span data-copy="zh" lang="zh-CN">译码修复与板测</span><span data-copy="en" lang="en">Decoder fix and board tests</span></a>
+                </div>
+                <p data-reading-anchor><span data-copy="zh" lang="zh-CN">同一块板上，我还用一个 3×3 INT8 卷积核处理 4×4 输入。CPU 参考实现用了 1,516 周期，加速路径用了 287 周期，两路的四个输出都与预期一致。</span><span data-copy="en" lang="en">On the same board, I also timed one 3×3 INT8 convolution kernel on a 4×4 input. The CPU reference took 1,516 cycles and the accelerator took 287. Both produced the four expected outputs.</span></p>
+                <div class="archive-links">
+                  <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/uart_output.txt"><span data-copy="zh" lang="zh-CN">卷积核板上计时</span><span data-copy="en" lang="en">On-board kernel timing</span></a>
+                </div>
                 <p data-reading-anchor><span data-copy="zh" lang="zh-CN">8 月的 NICE v2 原型让我从计算转向数据搬运。它支持能力查询、对齐的单字载入、两个各容纳 16 个字的暂存区，以及状态查询。我在 Python 模型和 RTL 仿真中验证这一版原型，完成了 7 项参考测试、19 项既有 RTL 回归和 16 项 v2 定向检查。</span><span data-copy="en" lang="en">The August NICE v2 prototype shifted my focus from computation to moving data. It implements capability discovery, aligned single-word loads into two 16-word scratchpad banks, and status queries. I verified this version with a Python reference model and RTL simulation, running seven reference tests, 19 existing RTL regressions and 16 targeted v2 RTL checks.</span></p>
                 <div class="archive-links">
                   <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/releases/tag/mphil-nice-v2-poc-v0.1.0"><span data-copy="zh" lang="zh-CN">NICE v2 配对版本与验证范围</span><span data-copy="en" lang="en">Paired NICE v2 release and test scope</span></a>
@@ -80,6 +118,10 @@
                 <a class="text-link" href="https://cityuhk-calas.github.io/news/26-09-07-welcome-mphil-students/"><span data-copy="zh" lang="zh-CN">课题组入组报道与合影</span><span data-copy="en" lang="en">Lab announcement and photo</span></a>
                 <a class="text-link" href="https://cityuhk-calas.github.io/people/"><span data-copy="zh" lang="zh-CN">CALAS 成员名单</span><span data-copy="en" lang="en">CALAS members</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">个人经历 · 实习</span><span data-copy="en" lang="en">From my own records · internship</span></summary>
+                <p><span data-copy="zh" lang="zh-CN">我也曾在深圳陨墨星人工智能有限公司实习。</span><span data-copy="en" lang="en">I also interned at Shenzhen Yunmoxing (深圳陨墨星人工智能有限公司).</span></p>
+              </details>
             </div>
           </article>
           <article class="archive-entry" id="gemmini-scales">
@@ -132,7 +174,8 @@
             <div class="archive-date"><span data-copy="zh" lang="zh-CN">2026.11–12</span><span data-copy="en" lang="en">Nov–Dec 2026</span></div>
             <div class="archive-entry-content">
               <h3><span data-copy="zh" lang="zh-CN">BERT FFN 的时间花在哪里？</span><span data-copy="en" lang="en">Where does a BERT feed-forward block spend its time?</span></h3>
-              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在同一输入的第一个分块上，我把主机端浮点激活换成定点查表。权重驻留的整段执行时间从 294,745 降到 77,998 周期。计时覆盖了主机激活和 Gemmini 矩阵投影。</span><span data-copy="en" lang="en">On the first tile of the same input, I replaced the host’s floating-point activation with a fixed-point lookup table. The weight-stationary run fell from 294,745 to 77,998 cycles across the full window, including host activation and Gemmini matrix projections.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在同一输入的首个分块上比较主机端浮点激活和定点查表。计时从 Gemmini 矩阵投影延伸到主机激活，浮点激活时权重驻留的整段用时为 294,745 周期。</span><span data-copy="en" lang="en">I compared floating-point host activation with a fixed-point lookup table on the first tile of the same input. The timing window included the Gemmini matrix projections and host activation. With floating-point activation, the weight-stationary run took 294,745 cycles overall.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">浮点激活时，输出驻留（OS）的整段用时更短。换用定点查表后，权重驻留（WS）用了 77,998 周期，OS 用了 78,301 周期。单看矩阵投影，两次都是 WS 更快。这个比较限于该输入的首个分块和对应构建。</span><span data-copy="en" lang="en">With floating-point activation, output-stationary (OS) finished the full window sooner. With the lookup table, weight-stationary (WS) took 77,998 cycles and OS took 78,301. WS was faster for the matrix projections in both runs. These comparisons apply to the first tile of this input and the builds tested.</span></p>
               <details class="archive-disclosure">
                 <summary><span data-copy="zh" lang="zh-CN">速度变化后的数值复核</span><span data-copy="en" lang="en">Checking the numerical change</span></summary>
                 <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我随后对同一句输入的八个分块逐元素检查。有 34 个激活值与参考不同，共检查 8,192 个，最大绝对偏差为一个 INT8 量化单位。这个误差测量针对激活张量。</span><span data-copy="en" lang="en">I then checked eight tiles of the same input element by element. Of 8,192 activation values, 34 differed from the reference, by at most one INT8 quantization step. This comparison measures error in the activation tensor.</span></p>
@@ -143,7 +186,8 @@
             <div class="archive-date"><time datetime="2026-12-02"><span data-copy="zh" lang="zh-CN">2026.12.02</span><span data-copy="en" lang="en">2 Dec 2026</span></time></div>
             <div class="archive-entry-content">
               <h3><span data-copy="zh" lang="zh-CN">Mamba-2 解码中的状态放置</span><span data-copy="en" lang="en">Where should the state live during Mamba-2 decoding?</span></h3>
-              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我先用 240 B 合成状态隔离两步解码间的一次搬运，再将矩阵投影加入同一个计时窗口。16 头合成负载中，交换两种策略的运行顺序后，片上驻留分别节省 1,348 和 1,549 周期。同策略对照的最大波动为 450 周期。</span><span data-copy="en" lang="en">I first isolated a transfer between two decode steps using a synthetic 240-byte state, then included matrix projections in the timing window. On a synthetic 16-head workload, keeping the state resident saved 1,348 or 1,549 cycles depending on the order of the two policies. The largest same-policy control difference was 450 cycles.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我先用 240 B 合成状态，在两步解码的 RTL 仿真中单独观察状态搬运。逐步回写用了 719 周期，让状态留在片上用了 552 周期。首页交互图展示的就是这次实验。</span><span data-copy="en" lang="en">I first isolated state movement in a two-step RTL simulation with 240 bytes of synthetic state. Writing back at each step took 719 cycles. Keeping the state on chip took 552. The interactive diagram on the homepage shows this run.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">随后我把矩阵投影也纳入计时。在 16 头合成负载中，交换两种策略的运行顺序后，片上驻留分别节省 1,348 和 1,549 周期。同策略对照的最大波动为 450 周期。</span><span data-copy="en" lang="en">I then included matrix projections in the timing window. On a synthetic 16-head workload, keeping the state resident saved 1,348 or 1,549 cycles depending on which policy ran first. The largest same-policy control difference was 450 cycles.</span></p>
               <div class="archive-links"><a class="text-link" href="./index.html#state-placement"><span data-copy="zh" lang="zh-CN">打开两步解码交互图</span><span data-copy="en" lang="en">Explore the two-step decode diagram</span></a></div>
               <details class="archive-disclosure">
                 <summary><span data-copy="zh" lang="zh-CN">48 头反例与真实层的验证进度</span><span data-copy="en" lang="en">A 48-head counterexample and the real-layer check</span></summary>
@@ -184,16 +228,22 @@
           </h2>
 
           <article id="aihome" class="project-row" aria-labelledby="aihome-title">
+            <div class="archive-date"><time datetime="2026-08"><span data-copy="zh" lang="zh-CN">2026.08</span><span data-copy="en" lang="en">Aug 2026</span></time><span class="archive-version">v0.1.1</span></div>
             <div class="project-copy">
               <h3 id="aihome-title" lang="en">AIHome</h3>
-              <p><span lang="zh-CN" data-copy="zh">我把散落在本机的智能体和技能配置整理成看板。项目读取 <code>AGENTS.md</code> 和 <code>SKILL.md</code>，可以拖动卡片分组，也可以在关系图中查看依赖。</span><span lang="en" data-copy="en">I built a local workspace that turns <code>AGENTS.md</code> and <code>SKILL.md</code> files into cards. I can group agents and skills on a board or trace their dependencies in a graph.</span></p>
-              <p><span lang="zh-CN" data-copy="zh">v0.1.1 用 96 项 Chromium 端到端测试检查浏览器里的操作。后来我加入本地凭据管理，让几个智能体工具可以切换 API 服务商，并为这个界面补上中英文。</span><span lang="en" data-copy="en">The v0.1.1 release included 96 Chromium end-to-end tests. I later added a local credential manager for switching API providers across agent tools, with a Chinese and English interface.</span></p>
+              <p><span lang="zh-CN" data-copy="zh">我把本机的智能体和技能配置整理成看板。AIHome 读取 <code>AGENTS.md</code> 和 <code>SKILL.md</code>，支持拖动卡片分组和查看依赖关系。v0.1.1 用 96 项 Chromium 端到端测试检查浏览器里的操作。</span><span lang="en" data-copy="en">I built a local workspace that turns <code>AGENTS.md</code> and <code>SKILL.md</code> files into cards. I can group agents and skills on a board or trace their dependencies in a graph. The v0.1.1 release included 96 Chromium end-to-end tests.</span></p>
               <div class="project-links">
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome/releases/tag/v0.1.1"><span lang="zh-CN" data-copy="zh">v0.1.1 测试记录</span><span lang="en" data-copy="en">v0.1.1 test record</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome/pull/18"><span lang="zh-CN" data-copy="zh">凭据管理实现</span><span lang="en" data-copy="en">Credential manager</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome/pull/19"><span lang="zh-CN" data-copy="zh">双语界面</span><span lang="en" data-copy="en">Bilingual interface</span></a>
+                <a class="text-link outward primary-source" href="https://github.com/Justin-Ju-0413/aihome/releases/tag/v0.1.1"><span lang="zh-CN" data-copy="zh">v0.1.1 测试记录</span><span lang="en" data-copy="en">v0.1.1 test record</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">后续界面更新</span><span data-copy="en" lang="en">Later interface updates</span></summary>
+                <p><span lang="zh-CN" data-copy="zh">后来我加入本地凭据管理，让几个智能体工具可以切换 API 服务商，并为这个界面补上中英文。</span><span lang="en" data-copy="en">I later added a local credential manager for switching API providers across agent tools, with a Chinese and English interface.</span></p>
+                <div class="project-links">
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome/pull/18"><span lang="zh-CN" data-copy="zh">凭据管理实现</span><span lang="en" data-copy="en">Credential manager</span></a>
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/aihome/pull/19"><span lang="zh-CN" data-copy="zh">双语界面</span><span lang="en" data-copy="en">Bilingual interface</span></a>
+                </div>
+              </details>
             </div>
             <a class="project-preview" href="./assets/projects/aihome-board.png" aria-labelledby="aihome-image-label">
               <img src="./assets/projects/aihome-board.png" width="837" height="787" alt="AIHome Agent Board" loading="lazy" decoding="async">
@@ -202,16 +252,22 @@
           </article>
 
           <article id="moneynote" class="project-row" aria-labelledby="moneynote-title">
+            <div class="archive-date"><time datetime="2026-09"><span data-copy="zh" lang="zh-CN">2026.09</span><span data-copy="en" lang="en">Sep 2026</span></time><span class="archive-version">v1.7.0</span></div>
             <div class="project-copy">
               <h3 id="moneynote-title" lang="en">MoneyNote</h3>
               <p><span lang="zh-CN" data-copy="zh">输入「午餐花了 35」，应用会先在本机识别金额和类别，再请你确认入账。基础记账可以离线使用。导入账单时可以查重，已有记录也能备份和恢复。</span><span lang="en" data-copy="en">Type a lunch expense and the app uses local rules to suggest an amount and category before you confirm it. Basic entry works offline. Bill import includes duplicate detection, and records can be backed up and restored.</span></p>
-              <p><span lang="zh-CN" data-copy="zh">账单积累后，翻查明细成了新问题。我在 v1.7.0 中把筛选移到数据库索引上，用虚拟滚动呈现长列表，还能比较本月、上月和去年同月的支出。我也用 Tauri 2 做了可独立启动的桌面版。</span><span lang="en" data-copy="en">As ledgers grew, I moved filtering into database indexes and added virtual scrolling for long lists in v1.7.0. The monthly view compares spending with the previous month and the same month a year earlier. I also added a standalone desktop shell with Tauri 2.</span></p>
               <div class="project-links">
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/blob/6e98c059136f2eb70ff84e63f8e4c0caa0de1fec/public/sample-data.csv"><span lang="zh-CN" data-copy="zh">示例账单</span><span lang="en" data-copy="en">Sample ledger</span></a>
+                <a class="text-link outward primary-source" href="https://github.com/Justin-Ju-0413/moneynote/blob/6e98c059136f2eb70ff84e63f8e4c0caa0de1fec/public/sample-data.csv"><span lang="zh-CN" data-copy="zh">示例账单</span><span lang="en" data-copy="en">Sample ledger</span></a>
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/releases/tag/v1.7.0"><span lang="zh-CN" data-copy="zh">v1.7.0 发布记录</span><span lang="en" data-copy="en">v1.7.0 release</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/commit/2f3e48315f31142ec1e0eaf23c6e443b68ed38ed"><span lang="zh-CN" data-copy="zh">桌面版提交</span><span lang="en" data-copy="en">Desktop implementation</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">筛选、月度对比与桌面版</span><span data-copy="en" lang="en">Filtering, monthly comparisons and desktop</span></summary>
+                <p><span lang="zh-CN" data-copy="zh">账单积累后，翻查明细成了新问题。我在 v1.7.0 中把筛选移到数据库索引上，用虚拟滚动呈现长列表，还能比较本月、上月和去年同月的支出。我也用 Tauri 2 做了可独立启动的桌面版。</span><span lang="en" data-copy="en">As ledgers grew, I moved filtering into database indexes and added virtual scrolling for long lists in v1.7.0. The monthly view compares spending with the previous month and the same month a year earlier. I also added a standalone desktop shell with Tauri 2.</span></p>
+                <div class="project-links">
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/commit/2f3e48315f31142ec1e0eaf23c6e443b68ed38ed"><span lang="zh-CN" data-copy="zh">桌面版提交</span><span lang="en" data-copy="en">Desktop implementation</span></a>
+                </div>
+              </details>
             </div>
             <a class="project-preview" href="./assets/projects/moneynote-home.png" aria-labelledby="moneynote-image-label">
               <img src="./assets/projects/moneynote-home.png" width="1633" height="921" alt="MoneyNote" loading="lazy" decoding="async">
@@ -220,15 +276,21 @@
           </article>
 
           <article id="rigui" class="project-row" aria-labelledby="rigui-title">
+            <div class="archive-date"><time datetime="2026-08"><span data-copy="zh" lang="zh-CN">2026.08</span><span data-copy="en" lang="en">Aug 2026</span></time><span class="archive-version">v1.7.0</span></div>
             <div class="project-copy">
               <h3 id="rigui-title"><span lang="zh-CN" data-copy="zh">日规 Rigui</span><span lang="en" data-copy="en">Rigui</span></h3>
-              <p><span lang="zh-CN" data-copy="zh">日规把一句日程描述变成日历上的安排。接入自选 AI 服务后可以用自然语言创建日程。应用在本机保存记录、检查时间冲突，还可以导出 ICS 文件。</span><span lang="en" data-copy="en">Rigui turns a scheduling request into a calendar entry using an AI provider of your choice. It stores events on the device, checks for conflicts, and exports them in ICS format.</span></p>
-              <p><span lang="zh-CN" data-copy="zh">在 v1.7.0 中，我把不同页面的代码拆开加载，并为渐进式网页应用（PWA）加入离线支持。</span><span lang="en" data-copy="en">In v1.7.0 I split the code by route so pages can load separately and added offline support for the progressive web app (PWA).</span></p>
+              <p><span lang="zh-CN" data-copy="zh">日规把一句日程描述变成日历上的安排。接入自选 AI 服务后可以用自然语言创建日程。应用在本机保存记录、检查时间冲突，还可以导出 ICS 文件。v1.7.0 为渐进式网页应用（PWA）加入离线支持。</span><span lang="en" data-copy="en">Rigui turns a scheduling request into a calendar entry using an AI provider of your choice. It stores events on the device, checks for conflicts, and exports them in ICS format. In v1.7.0 I added offline support for the progressive web app (PWA).</span></p>
               <div class="project-links">
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/rigui"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/rigui/releases/tag/v1.7.0"><span lang="zh-CN" data-copy="zh">v1.7.0 发布说明</span><span lang="en" data-copy="en">v1.7.0 release notes</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/rigui/pull/6"><span lang="zh-CN" data-copy="zh">离线支持实现</span><span lang="en" data-copy="en">Offline support implementation</span></a>
+                <a class="text-link outward primary-source" href="https://github.com/Justin-Ju-0413/rigui/releases/tag/v1.7.0"><span lang="zh-CN" data-copy="zh">v1.7.0 发布说明</span><span lang="en" data-copy="en">v1.7.0 release notes</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">分页面加载与离线实现</span><span data-copy="en" lang="en">Page loading and offline implementation</span></summary>
+                <p><span lang="zh-CN" data-copy="zh">在 v1.7.0 中，我还把不同页面的代码拆开加载。</span><span lang="en" data-copy="en">In v1.7.0 I also split the code by route so pages can load separately.</span></p>
+                <div class="project-links">
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/rigui/pull/6"><span lang="zh-CN" data-copy="zh">离线支持实现</span><span lang="en" data-copy="en">Offline support implementation</span></a>
+                </div>
+              </details>
             </div>
             <a class="project-preview" href="./assets/projects/rigui-month.png" aria-labelledby="rigui-image-label">
               <img src="./assets/projects/rigui-month.png" width="393" height="852" alt="Rigui" loading="lazy" decoding="async">
@@ -237,28 +299,39 @@
           </article>
 
           <article id="windows-rocm" class="project-row project-row-text" aria-labelledby="windows-rocm-title">
+            <div class="archive-date"><time datetime="2026-07"><span data-copy="zh" lang="zh-CN">2026.07</span><span data-copy="en" lang="en">Jul 2026</span></time></div>
             <div class="project-copy">
               <h3 id="windows-rocm-title"><span lang="zh-CN" data-copy="zh">Windows ROCm 工作流工具包</span><span lang="en" data-copy="en">ComfyUI workflows on Windows ROCm</span></h3>
               <p><span lang="zh-CN" data-copy="zh">我整理了 AMD 显卡上安装 ComfyUI、验证工作流和复查输出的步骤。在 RX 9070 XT 16 GB 上，Flux 4B 以 512 × 512 像素、4 步采样生成图像。首次冷运行用时 22.22 秒，随后两次热运行分别为 3.05 和 3.04 秒。</span><span lang="en" data-copy="en">I documented how to install ComfyUI, validate workflows and check outputs on AMD hardware. On an RX 9070 XT with 16 GB of VRAM, a 512 × 512 Flux 4B image at four sampling steps took 22.22 seconds on a cold run. The next two warm runs took 3.05 and 3.04 seconds.</span></p>
-              <p><span lang="zh-CN" data-copy="zh"><time datetime="2026-07-14">2026 年 7 月 14 日</time>，我用公开工作流测试 LTX-2.3 图生视频。在同一张卡上，包含冷启动和模型切换的整次运行用时 840.6 秒，得到 2.04 秒的 H.264 视频（512 × 704，24 fps）。我用 OpenCV 读出了全部 49 帧，又用 FFmpeg 完整解码了一遍。</span><span lang="en" data-copy="en">On <time datetime="2026-07-14">14 July 2026</time> I tested the public LTX-2.3 image-to-video workflow on the same card. The run took 840.6 seconds including a cold start and model switch and produced 2.04 seconds of H.264 video at 512 × 704 and 24 fps. OpenCV read all 49 frames, and FFmpeg decoded the full stream.</span></p>
               <div class="project-links">
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/comfyui-amd-rocm-kit"><span lang="zh-CN" data-copy="zh">查看项目</span><span lang="en" data-copy="en">View project</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/comfyui-amd-rocm-kit/blob/be49edad9cbaae166d30157c55c01a12ef32536a/docs/BENCHMARKS.md"><span lang="zh-CN" data-copy="zh">硬件与实测记录</span><span lang="en" data-copy="en">Hardware and benchmarks</span></a>
+                <a class="text-link outward primary-source" href="https://github.com/Justin-Ju-0413/comfyui-amd-rocm-kit/blob/be49edad9cbaae166d30157c55c01a12ef32536a/docs/BENCHMARKS.md"><span lang="zh-CN" data-copy="zh">硬件与实测记录</span><span lang="en" data-copy="en">Hardware and benchmarks</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">LTX-2.3 视频测试</span><span data-copy="en" lang="en">LTX-2.3 video test</span></summary>
+                <p><span lang="zh-CN" data-copy="zh"><time datetime="2026-07-14">2026 年 7 月 14 日</time>，我用公开工作流测试 LTX-2.3 图生视频。在同一张卡上，包含冷启动和模型切换的整次运行用时 840.6 秒，得到 2.04 秒的 H.264 视频（512 × 704，24 fps）。我用 OpenCV 读出了全部 49 帧，又用 FFmpeg 完整解码了一遍。</span><span lang="en" data-copy="en">On <time datetime="2026-07-14">14 July 2026</time> I tested the public LTX-2.3 image-to-video workflow on the same card. The run took 840.6 seconds including a cold start and model switch and produced 2.04 seconds of H.264 video at 512 × 704 and 24 fps. OpenCV read all 49 frames, and FFmpeg decoded the full stream.</span></p>
+              </details>
             </div>
           </article>
 
           <article id="aiusagetracker" class="project-row" aria-labelledby="aiusagetracker-title">
+            <div class="archive-date"><time datetime="2026-12-02"><span data-copy="zh" lang="zh-CN">2026.12.02</span><span data-copy="en" lang="en">2 Dec 2026</span></time><span class="archive-version">v0.1.0</span></div>
             <div class="project-copy">
               <h3 id="aiusagetracker-title" lang="en">AIUsageTracker Desktop</h3>
               <p><span lang="zh-CN" data-copy="zh">我在 rygel 的 AIUsageTracker v2.4.6 上制作了 Windows 桌面面板、Codex 离线用量对账和便携包。面板分别显示读数和更新时间，方便追查本地记录与采集历史之间的差额。截图使用合成示例数据。</span><span lang="en" data-copy="en">I added a Windows dashboard, offline Codex usage reconciliation, and portable packaging to rygel’s AIUsageTracker v2.4.6. Separate timestamps help explain differences between local readings and collection history. The screenshot uses synthetic data.</span></p>
-              <p><span lang="zh-CN" data-copy="zh"><time datetime="2026-12-02">2026 年 12 月 2 日</time>，我发布了首个 Windows x64 面板包 v0.1.0，附 SHA-256 校验文件。上游 Monitor 精简额度历史之前，面板的集成程序会把原始采样归档到本机 SQLite，方便回查当时的读数。</span><span lang="en" data-copy="en">On <time datetime="2026-12-02">2 December 2026</time> I released v0.1.0, the first Windows x64 dashboard package, with a SHA-256 checksum. Before the upstream Monitor thins its quota history, the integration archives the original samples in a local SQLite database so earlier readings remain available.</span></p>
+              <p><span lang="zh-CN" data-copy="zh">首个 Windows x64 面板包 v0.1.0 于 <time datetime="2026-12-02">2026 年 12 月 2 日</time>发布，附 SHA-256 校验文件。</span><span lang="en" data-copy="en">The first Windows x64 dashboard package, v0.1.0, shipped on <time datetime="2026-12-02">2 December 2026</time> with a SHA-256 checksum.</span></p>
               <div class="project-links">
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop"><span lang="zh-CN" data-copy="zh">桌面版项目</span><span lang="en" data-copy="en">Desktop project</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/tag/v0.1.0"><span lang="zh-CN" data-copy="zh">v0.1.0 发布与安装</span><span lang="en" data-copy="en">v0.1.0 release and setup</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/commit/b2a334f19ecde371dbda2a050adce657aff71959"><span lang="zh-CN" data-copy="zh">额度归档实现</span><span lang="en" data-copy="en">Quota archive implementation</span></a>
-                <a class="text-link outward" href="https://github.com/rygel/AIUsageTracker/releases/tag/v2.4.6"><span lang="zh-CN" data-copy="zh">上游版本</span><span lang="en" data-copy="en">Upstream release</span></a>
+                <a class="text-link outward primary-source" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/tag/v0.1.0"><span lang="zh-CN" data-copy="zh">v0.1.0 发布与安装</span><span lang="en" data-copy="en">v0.1.0 release and setup</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">额度采样怎样归档</span><span data-copy="en" lang="en">How quota samples are archived</span></summary>
+                <p><span lang="zh-CN" data-copy="zh">上游 Monitor 精简额度历史之前，面板的集成程序会把原始采样归档到本机 SQLite，方便回查当时的读数。</span><span lang="en" data-copy="en">Before the upstream Monitor thins its quota history, the integration archives the original samples in a local SQLite database so earlier readings remain available.</span></p>
+                <div class="project-links">
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/commit/b2a334f19ecde371dbda2a050adce657aff71959"><span lang="zh-CN" data-copy="zh">额度归档实现</span><span lang="en" data-copy="en">Quota archive implementation</span></a>
+                  <a class="text-link outward" href="https://github.com/rygel/AIUsageTracker/releases/tag/v2.4.6"><span lang="zh-CN" data-copy="zh">上游版本</span><span lang="en" data-copy="en">Upstream release</span></a>
+                </div>
+              </details>
             </div>
             <a class="project-preview" href="./assets/projects/aiusagetracker-dashboard.png" aria-labelledby="aiusagetracker-image-label">
               <img src="./assets/projects/aiusagetracker-dashboard.png" width="460" height="850" alt="AIUsageTracker Desktop" loading="lazy" decoding="async">
@@ -269,20 +342,25 @@
           <article id="project-history" class="project-row project-row-text" aria-labelledby="project-history-title">
             <div class="project-copy">
               <h3 id="project-history-title"><span lang="zh-CN" data-copy="zh">早期工具与硬件集成</span><span lang="en" data-copy="en">Earlier tools and hardware integration</span></h3>
-              <p><span lang="zh-CN" data-copy="zh">我先用 skillhub 管理本机的技能注册表，再用 skill-sync 通过本地 Git 仓库在多个智能体工具之间同步技能。TokenTicker（ccswitch-usage-widget）则把 CC Switch 的用量记录画成桌面悬浮图。这三个仓库都已归档，可以从各自的发布记录回看实现。</span><span lang="en" data-copy="en">I used skillhub to maintain a local skill registry and skill-sync to share skills across agent tools through a local Git repository. TokenTicker (ccswitch-usage-widget) plotted CC Switch usage in a floating desktop window. The three repositories are archived, with their releases available below.</span></p>
-              <div class="project-links">
-                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skillhub/releases/tag/v0.1.2">skillhub v0.1.2</a>
-                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skill-sync/releases/tag/v0.1.0">skill-sync v0.1.0</a>
-                <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/ccswitch-usage-widget/releases/tag/v1.7.0">TokenTicker v1.7.0</a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/skill-sync"><span lang="zh-CN" data-copy="zh">技能同步并入 AIHome 的记录</span><span lang="en" data-copy="en">How skill sync moved into AIHome</span></a>
-              </div>
+              <p><span lang="zh-CN" data-copy="zh">我先用 skillhub 管理本机的技能注册表，再用 skill-sync 通过本地 Git 仓库在多个智能体工具之间同步技能。TokenTicker（ccswitch-usage-widget）则把 CC Switch 的用量记录画成桌面悬浮图。这三个仓库都已归档。</span><span lang="en" data-copy="en">I used skillhub to maintain a local skill registry and skill-sync to share skills across agent tools through a local Git repository. TokenTicker (ccswitch-usage-widget) plotted CC Switch usage in a floating desktop window. All three repositories are archived.</span></p>
               <p><span lang="zh-CN" data-copy="zh">硬件方面，我在上游蜂鸟 E203 的派生仓库中做 SoC 集成，自己的协处理器与板测记录放在加速器项目里。</span><span lang="en" data-copy="en">For hardware integration I worked in a fork of the Hummingbird E203 SoC. My coprocessor design and FPGA verification records live in the accelerator project.</span></p>
               <div class="project-links">
                 <a class="text-link" href="./index.html#capstone"><span lang="zh-CN" data-copy="zh">协处理器与板测</span><span lang="en" data-copy="en">Coprocessor and FPGA tests</span></a>
-                <a class="text-link outward" href="https://github.com/Justin-Ju-0413/e203_hbirdv2"><span lang="zh-CN" data-copy="zh">E203 集成分支</span><span lang="en" data-copy="en">E203 integration fork</span></a>
-                <a class="text-link outward" href="https://github.com/riscv-mcu/e203_hbirdv2"><span lang="zh-CN" data-copy="zh">蜂鸟 E203 上游</span><span lang="en" data-copy="en">Upstream E203 core</span></a>
                 <a class="text-link outward" href="https://github.com/Justin-Ju-0413/Justin-Ju-0413/blob/c646f82379bbf9b71366b89a1a4ed1dc7c76c4ed/README.md"><span lang="zh-CN" data-copy="zh">GitHub 项目总览</span><span lang="en" data-copy="en">GitHub project overview</span></a>
               </div>
+              <details class="archive-disclosure">
+                <summary><span data-copy="zh" lang="zh-CN">早期工具版本与 E203 来源</span><span data-copy="en" lang="en">Earlier releases and E203 sources</span></summary>
+                <div class="project-links">
+                  <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skillhub/releases/tag/v0.1.2">skillhub v0.1.2</a>
+                  <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/skill-sync/releases/tag/v0.1.0">skill-sync v0.1.0</a>
+                  <a class="text-link outward" lang="en" href="https://github.com/Justin-Ju-0413/ccswitch-usage-widget/releases/tag/v1.7.0">TokenTicker v1.7.0</a>
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/skill-sync"><span lang="zh-CN" data-copy="zh">技能同步并入 AIHome 的记录</span><span lang="en" data-copy="en">How skill sync moved into AIHome</span></a>
+                </div>
+                <div class="project-links">
+                  <a class="text-link outward" href="https://github.com/Justin-Ju-0413/e203_hbirdv2"><span lang="zh-CN" data-copy="zh">E203 集成分支</span><span lang="en" data-copy="en">E203 integration fork</span></a>
+                  <a class="text-link outward" href="https://github.com/riscv-mcu/e203_hbirdv2"><span lang="zh-CN" data-copy="zh">蜂鸟 E203 上游</span><span lang="en" data-copy="en">Upstream E203 core</span></a>
+                </div>
+              </details>
             </div>
           </article>
         </section>
@@ -389,7 +467,7 @@
             <div class="archive-date"><span data-copy="zh" lang="zh-CN">2022–2025</span><span data-copy="en" lang="en">2022–2025</span></div>
             <div class="archive-entry-content">
               <h3><span data-copy="zh" lang="zh-CN">学生工作与个人荣誉</span><span data-copy="en" lang="en">Student leadership and recognition</span></h3>
-              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">在华工期间，我担任微电子二班班长，并负责学生创新俱乐部资讯传媒部。华南理工大学 2022、2023 两个年度的校级优秀共青团员公示都在铭诚书院一栏列有我的名字。</span><span data-copy="en" lang="en">At SCUT I served as class representative for Microelectronics Class 2 and headed the Student Innovation Club’s media team. SCUT listed me as an Outstanding Communist Youth League Member for both 2022 and 2023.</span></p>
+              <p data-reading-anchor><span data-copy="zh" lang="zh-CN">华南理工大学 2022、2023 两个年度的校级优秀共青团员公示都在铭诚书院一栏列有我的名字。</span><span data-copy="en" lang="en">SCUT listed me under Mingcheng College in its Outstanding Communist Youth League Member notices for both 2022 and 2023.</span></p>
               <div class="archive-links">
                 <a class="text-link" href="https://www2.scut.edu.cn/youth/2023/0425/c11096a499603/page.htm"><span data-copy="zh" lang="zh-CN">2022 年度校级公示与附件</span><span data-copy="en" lang="en">SCUT’s 2022 notice and list</span></a>
                 <a class="text-link" href="https://www2.scut.edu.cn/_upload/article/files/db/2f/da7979704ed2bd3f8f30da1d2a90/50cb242e-94e0-4075-ae97-e8af354b293c.pdf#page=24"><span data-copy="zh" lang="zh-CN">2023 年度校级公示 · 第 24 页</span><span data-copy="en" lang="en">SCUT’s 2023 list · page 24</span></a>
@@ -397,10 +475,10 @@
               <p data-reading-anchor><span data-copy="zh" lang="zh-CN">2025 年 4 月 9 日，铭诚书院将我列入 2024 年度校优秀共青团员拟推荐名单。</span><span data-copy="en" lang="en">On 9 April 2025, Mingcheng College listed me among its nominees for the university’s 2024 award.</span></p>
               <div class="archive-links">
                 <a class="text-link" href="https://www2.scut.edu.cn/mcsy/2025/0409/c29844a584798/page.htm"><span data-copy="zh" lang="zh-CN">2024 年度书院拟推荐名单</span><span data-copy="en" lang="en">College nominations for 2024</span></a>
-                <a class="text-link" href="./index.html#honors"><span data-copy="zh" lang="zh-CN">个人荣誉</span><span data-copy="en" lang="en">Honors on the homepage</span></a>
               </div>
               <details class="archive-disclosure">
-                <summary><span data-copy="zh" lang="zh-CN">我的其他校园荣誉记录</span><span data-copy="en" lang="en">Other honours in my personal records</span></summary>
+                <summary><span data-copy="zh" lang="zh-CN">个人记录 · 学生工作与其他荣誉</span><span data-copy="en" lang="en">From my own records · student roles and other honours</span></summary>
+                <p><span data-copy="zh" lang="zh-CN">2022 年秋至 2025 年 6 月，我担任微电子二班班长。2023 年 9 月至 2025 年 6 月，我负责学生创新俱乐部资讯传媒部。</span><span data-copy="en" lang="en">I served as class representative for Microelectronics Class 2 from autumn 2022 to June 2025 and headed the Student Innovation Club’s media team from September 2023 to June 2025.</span></p>
                 <ul>
                   <li><span data-copy="zh" lang="zh-CN">2022–2023 学年 · 铭诚书院优秀学生干部</span><span data-copy="en" lang="en">2022–23 · Outstanding Student Leader, Mingcheng College</span></li>
                   <li><span data-copy="zh" lang="zh-CN">2023 年 · 华南理工大学学生创新俱乐部活动积极分子</span><span data-copy="en" lang="en">2023 · Recognition for active participation, SCUT Student Innovation Club</span></li>

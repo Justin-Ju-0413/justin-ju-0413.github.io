@@ -12,10 +12,29 @@
     });
   }
 
+  function selectFromFragment() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = tabs.findIndex((tab, i) => tab === target || panels[i] === target);
+    if (index >= 0) selectTab(index);
+    return index >= 0;
+  }
+
+  function activate(index, replace = false) {
+    selectTab(index);
+    const hash = "#" + panels[index].id;
+    if (location.hash === hash) return;
+    try {
+      // Changing a tab leaves the tab bar in place while giving the panel a shareable URL.
+      history[replace ? "replaceState" : "pushState"](history.state, "", hash);
+    } catch {
+      // Local file viewers can deny history updates. The tab still works.
+    }
+  }
+
   tabs.forEach((tab, i) => {
     panels[i].setAttribute("role", "tabpanel");
     panels[i].setAttribute("aria-labelledby", tab.id);
-    tab.addEventListener("click", () => selectTab(i));
+    tab.addEventListener("click", () => activate(i));
     tab.addEventListener("keydown", event => {
       let next;
       switch (event.key) {
@@ -26,11 +45,14 @@
         default: return;
       }
       event.preventDefault();
-      selectTab(next);
+      activate(next, true);
       tabs[next].focus();
     });
   });
 
-  selectTab(0);
+  if (!selectFromFragment()) selectTab(0);
   tabList.hidden = false;
+  window.addEventListener("hashchange", () => {
+    if (!selectFromFragment() && (location.hash === "#software" || !location.hash)) selectTab(0);
+  });
 })();
