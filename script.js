@@ -107,7 +107,10 @@
       if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
       target.focus({ preventScroll: true });
     }
-    target.scrollIntoView({ block: "start", behavior: "instant" });
+    const chapter = target.matches("#state-placement, .software-panel, .software-tabs [role='tab']")
+      ? target.closest("main > section")
+      : null;
+    (chapter || target).scrollIntoView({ block: "start", behavior: "instant" });
   }
   window.addEventListener("hashchange", () => {
     closeNavigation();

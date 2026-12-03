@@ -1,0 +1,199 @@
+.route-pulse, .cover-plates, .cover-signal { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 32%) {
+    .profile-cover { view-timeline-name: --cover-leave; }
+    .state-route { view-timeline-name: --state-travel; }
+    .board-strip { view-timeline-name: --board-inputs; }
+    .software-figure { view-timeline-name: --project-enter; }
+
+    .profile-cover, .state-route, .board-strip, .software-figure {
+      view-timeline-inset: calc(var(--mast-inset) + var(--mast-height)) 0px;
+    }
+
+    .cover-art {
+      --cover-texture: url("./assets/state-study.webp");
+      --cover-join-distance: clamp(2rem, 17svh, 13rem);
+      position: relative;
+      overflow: clip;
+    }
+
+    .cover-plates, .cover-plate, .cover-signal {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .cover-plates {
+      animation: cover-plates-out auto linear both;
+      animation-timeline: --cover-leave;
+      animation-range: exit 0px exit var(--cover-join-distance);
+    }
+
+    .cover-plate, .cover-signal {
+      animation: cover-join auto ease-out both;
+      animation-timeline: --cover-leave;
+      animation-range: exit 0px exit var(--cover-join-distance);
+    }
+
+    .cover-plate--right, .cover-signal { --cover-offset: 8%; }
+
+    /* Each plate uses its own unobscured strip of the original texture.
+       Stretch the strip across the plate while preserving its row spacing. */
+    .cover-plate::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: var(--cover-plate-left);
+      inset-block-start: calc(var(--cover-plate-top) * 100%);
+      inline-size: 54.8%;
+      block-size: calc(var(--cover-plate-height) * 100%);
+      background-image: var(--cover-texture);
+      background-repeat: no-repeat;
+      background-size: calc(1514 / var(--cover-sample-width) * 100%) calc(100% / var(--cover-plate-height));
+      background-position:
+        calc(var(--cover-sample-x) / (1514 - var(--cover-sample-width)) * 100%)
+        calc(var(--cover-plate-top) / (1 - var(--cover-plate-height)) * 100%);
+    }
+
+    .cover-plate--left {
+      --cover-offset: -8%;
+      --cover-plate-left: 11.8%;
+      --cover-plate-top: .007;
+      --cover-plate-height: .676;
+      --cover-sample-x: 200;
+      --cover-sample-width: 299;
+    }
+
+    .cover-plate--right {
+      --cover-plate-left: 33.6%;
+      --cover-plate-top: .281;
+      --cover-plate-height: .719;
+      --cover-sample-x: 1018;
+      --cover-sample-width: 58;
+    }
+
+    .cover-art img {
+      animation: cover-original auto linear both;
+      animation-timeline: --cover-leave;
+      animation-range: exit 0px exit var(--cover-join-distance);
+    }
+
+    .cover-signal::before, .cover-signal::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 56.03%;
+      transform: translateY(-50%);
+    }
+
+    .cover-signal::before {
+      inset-inline-start: 69.4%;
+      inline-size: 15.4%;
+      block-size: 7%;
+      background: radial-gradient(ellipse closest-side, #ae3c32a3, #ae3c3240 50%, transparent);
+      animation: cover-halo-breathe 4.6s ease-in-out infinite;
+    }
+
+    .cover-signal::after {
+      inset-inline-start: 72.3%;
+      inline-size: 9.6%;
+      block-size: clamp(1px, .52%, 3px);
+      border-radius: 999px;
+      background: #ac392f;
+      animation: cover-line-breathe 4.6s ease-in-out infinite;
+    }
+
+    .state-study:has([value="resident"]:checked) .route-pulse[data-path="resident"],
+    .state-study:has([value="writeback"]:checked) .route-pulse[data-path="writeback"] {
+      display: inline;
+      stroke: color-mix(in srgb, var(--oxide) 60%, #f0a36b);
+      stroke-width: 4.5;
+      stroke-dasharray: .18 1.08;
+      vector-effect: none;
+      pointer-events: none;
+      animation: route-travel auto linear both;
+      animation-timeline: --state-travel;
+      animation-range: entry 0% cover 32%;
+    }
+
+    .board-strip { position: relative; }
+    .board-strip::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 10%;
+      border: 1px solid var(--oxide);
+      border-radius: .2rem;
+      background: color-mix(in srgb, var(--oxide) 7%, transparent);
+      pointer-events: none;
+      animation: board-input-order auto linear both;
+      animation-timeline: --board-inputs;
+      animation-range: entry 10% cover 37%;
+    }
+
+    .software-image > img {
+      animation: project-arrival auto ease-out both;
+      animation-timeline: --project-enter;
+      animation-range: entry 0% cover 30%;
+    }
+
+    @media (max-width: 44rem), (max-height: 500px) {
+      .cover-art { --cover-join-distance: clamp(1.5rem, 8svh, 4rem); }
+    }
+
+    @media (max-width: 360px) and (max-height: 620px) {
+      .cover-art { --cover-join-distance: 1.75rem; }
+    }
+
+    @media (pointer: coarse) {
+      .home-page .profile-cover { scroll-snap-align: none; }
+    }
+  }
+}
+
+@keyframes cover-join {
+  from { transform: translateX(var(--cover-offset)); }
+  76%, to { transform: translateX(0); }
+}
+
+@keyframes cover-plates-out {
+  0%, 76% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cover-original {
+  0%, 76% { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cover-halo-breathe {
+  0%, 100% { opacity: .26; transform: translateY(-50%) scale(.90); }
+  50% { opacity: .84; transform: translateY(-50%) scale(1.12); }
+}
+
+@keyframes cover-line-breathe {
+  0%, 100% { opacity: .76; }
+  50% { opacity: 1; }
+}
+
+@keyframes route-travel {
+  from { stroke-dashoffset: .18; }
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes board-input-order {
+  0% { opacity: 0; transform: translateX(0); }
+  6% {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: steps(9, jump-end);
+  }
+  92% { opacity: 1; transform: translateX(900%); }
+  100% { opacity: 0; transform: translateX(900%); }
+}
+
+@keyframes project-arrival {
+  from { transform: translateY(12px); opacity: .92; }
+  to { transform: translateY(0); opacity: 1; }
+}

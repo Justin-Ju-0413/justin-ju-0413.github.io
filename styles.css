@@ -15,7 +15,6 @@
   --space-caption: .5rem;
   --space-flow: clamp(1rem, 1.7vw, 1.5rem);
   --space-group: clamp(2rem, 3.35vw, 3rem);
-  --chapter-space: clamp(6rem, 10vw, 9rem);
   --reading-width: 64ch;
   --mast-height: 4.5rem;
   background: var(--paper);
@@ -61,21 +60,29 @@ img { max-width: 100%; }
   width: min(var(--sheet-width), calc(100% - var(--page-inset) * 2));
   margin-inline: auto;
 }
-/* Place the rule within the chapter gap so the anchor lands at the content. */
-.home-page main > section + section,
+:root.home-page {
+  --sheet-width: clamp(80rem, calc(80rem + (100vw - 90rem) * .4), 86rem);
+  --chapter-height: max(0px, calc(100dvh - var(--mast-inset) - var(--mast-height)));
+  --chapter-padding: clamp(1.5rem, min(4vw, 6svh), 5rem);
+  scroll-padding-block-start: calc(var(--mast-inset) + var(--mast-height));
+}
+
+/* Short chapters fill the viewport. Longer chapters grow with their content. */
+.home-page main > section,
 .home-page .contact {
-  position: relative;
-  margin-block-start: var(--chapter-space);
+  min-block-size: var(--chapter-height);
+  scroll-snap-align: start;
 }
-.home-page main > section + section::before,
-.home-page .contact::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--chapter-space) / -2) 0 auto;
-  border-block-start: 1px solid var(--ink);
+.home-page main > section:not(.profile-cover),
+.home-page .contact {
+  align-content: center;
+  padding-block: var(--chapter-padding);
 }
-.home-page main > .profile-cover + section { margin-block-start: var(--space-group); }
-.home-page main > .profile-cover + section::before { inset-block-start: calc(-1 * var(--space-group)); }
+.home-page .software {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
 .link-group {
   display: flex;
@@ -106,14 +113,13 @@ img { max-width: 100%; }
     --page-gutter: clamp(1.25rem, 5.5vw, 1.5rem);
     --space-flow: clamp(.75rem, 3.3vw, 1rem);
     --space-group: clamp(1.5rem, 5vw, 2rem);
-    --chapter-space: clamp(3.5rem, 10vw, 4.5rem);
   }
 }
 @media (max-width: 300px) {
   :root { --page-gutter: 1rem; }
 }
-@media (min-width: 1600px) {
-  .home-page { --sheet-width: 86rem; }
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .home-page { scroll-snap-type: y proximity; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

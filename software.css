@@ -20,6 +20,14 @@
   gap: var(--space-caption) clamp(1.4rem, 4.2vw, 4.6rem);
   border-bottom: 1px solid var(--rule);
 }
+@media (min-width: 881px) and (min-height: 620px) {
+  .software-tabs {
+    position: sticky;
+    inset-block-start: calc(var(--mast-inset) + var(--mast-height));
+    z-index: 2;
+    background: var(--paper);
+  }
+}
 .software-tabs button {
   flex: none;
   position: relative;
@@ -96,11 +104,15 @@
   padding-block: clamp(1.2rem, 2.2vw, 2rem);
 }
 .software-figure.portrait:not(.tracker-figure) { width: min(100%, 22rem); justify-self: center; }
-.tracker-figure { container-type: inline-size; }
+.tracker-figure {
+  --portrait-image-height: min(44rem, 68svh);
+  container-type: inline-size;
+  inline-size: min(100%, 45rem);
+}
 .software-detail { display: none; }
-@container (min-width: 30rem) {
+@container (min-width: 42rem) {
   .tracker-figure .software-image {
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
     gap: clamp(1rem, 2vw, 2.35rem);
   }
   .software-detail {
@@ -128,7 +140,7 @@
   object-fit: contain;
   box-shadow: 0 2px 9px #22211616;
 }
-.software-figure.portrait img { max-height: clamp(20rem, 31vw, 29rem); }
+.software-figure.portrait img { max-height: var(--portrait-image-height, clamp(20rem, 31vw, 29rem)); }
 .software-figure.wide img { max-height: none; width: 100%; }
 .software-figure figcaption {
   display: flex;
@@ -149,7 +161,7 @@
   .software-panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-group); }
   .software-story h3 { font-size: clamp(1.7rem, 5.9vw, 2.35rem); }
   .software-image img { max-height: 22rem; }
-  .software-figure.portrait img { max-height: 23rem; }
+  .software-figure.portrait img { max-height: var(--portrait-image-height, 23rem); }
 }
 @media (max-width: 480px) {
   .software-tabs {

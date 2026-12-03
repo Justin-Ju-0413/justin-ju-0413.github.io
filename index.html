@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#f7f5f0">
   <title data-en="Justin JU · Research Notes">Justin JU · 研究笔记</title>
   <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
-  <link rel="stylesheet" href="./styles.css?v=20261203-responsive">
-  <link rel="stylesheet" href="./research-visual.css?v=20261203-responsive">
+  <link rel="stylesheet" href="./styles.css?v=20261203-scroll-motion">
+  <link rel="stylesheet" href="./research-visual.css?v=20261203-viewport-chapters">
   <link rel="stylesheet" href="./campus.css?v=20261203-responsive">
-  <link rel="stylesheet" href="./software.css?v=20261203-responsive">
+  <link rel="stylesheet" href="./software.css?v=20261203-details">
   <link rel="stylesheet" href="./board-log.css?v=20261203-responsive">
   <link rel="stylesheet" href="./navigation.css?v=20261203-responsive">
-  <script src="./script.js?v=20261203-responsive" defer></script>
+  <link rel="stylesheet" href="./scroll-motion.css?v=20261203-logo-layers">
+  <script src="./script.js?v=20261203-viewport-chapters" defer></script>
   <script src="./software.js?v=20261202-journal" defer></script>
   <script src="./research-visual.js?v=20261202-journal" defer></script>
   <noscript><style>.masthead .languages { display: none; }</style></noscript>
@@ -69,6 +70,11 @@
       <section class="profile-cover" aria-labelledby="profile-name">
         <a class="cover-art" href="./assets/state-study.webp">
           <img src="./assets/state-study.webp" width="1514" height="1039" fetchpriority="high" alt="查看巨嘉兴的标识原图：两片交叠的黑白线纹和一笔朱红" data-alt-en="View Jiaxing Ju’s original mark: two overlapping fields of black lines and a single red stroke">
+          <span class="cover-plates" aria-hidden="true">
+            <span class="cover-plate cover-plate--left"></span>
+            <span class="cover-plate cover-plate--right"></span>
+          </span>
+          <span class="cover-signal" aria-hidden="true"></span>
         </a>
         <div class="profile-intro">
           <p class="profile-affiliation"><span data-copy="zh" lang="zh-CN">香港城市大学 · CALAS · MPhil</span><span data-copy="en" lang="en">City University of Hong Kong · CALAS · MPhil</span></p>
@@ -106,6 +112,8 @@
               <svg class="state-diagram" viewBox="0 0 200 70" preserveAspectRatio="none" focusable="false">
                 <path class="path-host" d="M2 52V18H190V50m-4-5 4 6 4-6"/>
                 <path class="path-chip" d="M2 52h194m-6-5 6 5-6 5"/>
+                <path class="route-pulse" data-path="writeback" d="M2 52V18H190V50" pathLength="1" fill="none"/>
+                <path class="route-pulse" data-path="resident" d="M2 52H196" pathLength="1" fill="none"/>
               </svg>
               <span class="state-memory"><span data-copy="zh" lang="zh-CN">主机内存</span><span data-copy="en" lang="en">Host memory</span></span>
             </div>
@@ -134,8 +142,10 @@
               <span class="board-spec" lang="en">LeNet-5 v8 · A7-100T</span>
             </figcaption>
             <div class="board-inputs">
-              <img src="./assets/projects/mnist-board-inputs.png" width="280" height="28" alt="7, 2, 1, 0, 4, 1, 4, 9, 5, 9" loading="lazy" decoding="async">
-              <div class="board-index" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+              <div class="board-strip">
+                <img src="./assets/projects/mnist-board-inputs.png" width="280" height="28" alt="7, 2, 1, 0, 4, 1, 4, 9, 5, 9" loading="lazy" decoding="async">
+                <div class="board-index" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+              </div>
             </div>
             <p class="board-outcome"><span data-copy="zh" lang="zh-CN">固件按编号 0–9 依次输入这十张 MNIST 图像。串口记录里的十项预测均与标签一致。</span><span data-copy="en" lang="en">The firmware runs these ten MNIST images in order, from index 0 to 9. All ten predictions in the serial log match their labels.</span></p>
           </figure>
