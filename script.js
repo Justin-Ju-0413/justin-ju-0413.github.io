@@ -10,92 +10,19 @@
     image, chinese: image.alt, english: image.dataset.altEn
   }));
   const pageLinks = [...document.links].filter(link =>
-    /^(?:\.\/)?(?:index|archive)\.html(?:[?#]|$)/.test(link.getAttribute("href"))
+    /^(?:\.\/)?(?:index|archive|mamba-2|risc-v-fpga)\.html(?:[?#]|$)/.test(link.getAttribute("href"))
   );
   const masthead = document.querySelector(".masthead");
-  const directory = masthead.querySelector(".site-directory");
-  const groups = [...directory.querySelectorAll(".nav-group")];
-  const compact = window.matchMedia("(max-width: 880px), (max-height: 480px)");
-
-  function setNavigationLayout() {
-    directory.open = !compact.matches;
-    for (const group of groups) group.open = compact.matches;
-  }
-
-  function closeNavigation(restoreFocus = false) {
-    if (compact.matches) {
-      if (!directory.open) return;
-      directory.open = false;
-      if (restoreFocus) directory.querySelector("summary").focus({ preventScroll: true });
-    } else {
-      const openGroup = groups.find(group => group.open);
-      if (!openGroup) return;
-      openGroup.open = false;
-      if (restoreFocus) openGroup.querySelector("summary").focus({ preventScroll: true });
-    }
-  }
-
-  setNavigationLayout();
-  masthead.classList.add("nav-ready");
-  compact.addEventListener("change", () => {
-    const hadFocus = directory.contains(document.activeElement);
-    setNavigationLayout();
-    if (hadFocus) {
-      const control = compact.matches ? directory : groups[0];
-      control.querySelector("summary").focus({ preventScroll: true });
-    }
-  });
-  directory.addEventListener("toggle", () => {
-    if (compact.matches && directory.open) {
-      for (const group of groups) group.open = true;
-    }
-  });
-  for (const group of groups) {
-    group.addEventListener("toggle", () => {
-      if (compact.matches || !group.open) return;
-      for (const other of groups) if (other !== group) other.open = false;
-    });
-    group.querySelector("summary").addEventListener("keydown", event => {
-      if (event.key !== "ArrowDown" || compact.matches) return;
-      event.preventDefault();
-      group.open = true;
-      group.querySelector("a").focus();
-    });
-  }
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || event.defaultPrevented) return;
-    closeNavigation(true);
-  });
-  document.addEventListener("pointerdown", event => {
-    if (!directory.contains(event.target)) closeNavigation(directory.contains(document.activeElement));
-  });
-  masthead.addEventListener("focusout", event => {
-    if (event.relatedTarget && !directory.contains(event.relatedTarget)) closeNavigation();
-    if (!compact.matches) {
-      const group = event.target.closest(".nav-group");
-      if (group && event.relatedTarget && !group.contains(event.relatedTarget)) group.open = false;
-    }
-  });
-  directory.addEventListener("click", event => {
-    const link = event.target.closest("a");
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    closeNavigation();
-    if (!link.getAttribute("href").startsWith("#")) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    if (target.closest("[hidden]")) {
-      const search = document.getElementById("archive-query");
-      if (search?.value) {
-        search.value = "";
-        search.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    }
-    if (link.hash === location.hash) requestAnimationFrame(focusFragment);
-  });
 
   function focusFragment() {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target || target.closest("[hidden]")) return;
+    if (!target) return;
+    const search = document.getElementById("archive-query");
+    if (target.closest("[hidden]") && search?.value) {
+      search.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (target.closest("[hidden]")) return;
     if (target === document.body) {
       masthead.querySelector(".site-signature").focus({ preventScroll: true });
     } else {
@@ -107,14 +34,17 @@
       if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
       target.focus({ preventScroll: true });
     }
-    const chapter = target.matches("#state-placement, .software-panel, .software-tabs [role='tab']")
+    const chapter = target.matches(".software-panel, .software-tabs [role='tab']")
       ? target.closest("main > section")
       : null;
     (chapter || target).scrollIntoView({ block: "start", behavior: "instant" });
   }
-  window.addEventListener("hashchange", () => {
-    closeNavigation();
-    requestAnimationFrame(focusFragment);
+  window.addEventListener("hashchange", () => requestAnimationFrame(focusFragment));
+  // A second click on the same fragment can reopen a disclosure without a hashchange.
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link?.hash && link.hash === location.hash) requestAnimationFrame(focusFragment);
   });
 
   function textBounds(element) {
@@ -164,8 +94,6 @@
   function updateChapter() {
     framePending = false;
     const header = masthead.getBoundingClientRect();
-    masthead.classList.toggle("is-pinned", header.top <= 0);
-    if (!chapter) return;
     const readingLine = header.bottom + Math.min(96, window.innerHeight * 0.12);
     const bounds = chapter.getBoundingClientRect();
     let nextEntry;
@@ -184,7 +112,7 @@
   }
 
   function scheduleChapterUpdate() {
-    if (framePending) return;
+    if (!chapter || framePending) return;
     framePending = true;
     requestAnimationFrame(updateChapter);
   }
@@ -264,7 +192,6 @@
 
   for (const button of languageButtons) {
     button.addEventListener("click", () => {
-      closeNavigation();
       setLanguage(button.dataset.locale);
       try {
         localStorage.setItem(preferenceKey, button.dataset.locale);

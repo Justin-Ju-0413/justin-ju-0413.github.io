@@ -7,16 +7,15 @@
   <meta name="theme-color" content="#f7f5f0">
   <title data-en="Justin JU · Research Notes">Justin JU · 研究笔记</title>
   <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
-  <link rel="stylesheet" href="./styles.css?v=20261203-scroll-motion">
-  <link rel="stylesheet" href="./research-visual.css?v=20261203-viewport-chapters">
+  <link rel="stylesheet" href="./styles.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./research-visual.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./campus.css?v=20261203-responsive">
   <link rel="stylesheet" href="./software.css?v=20261203-details">
   <link rel="stylesheet" href="./board-log.css?v=20261203-responsive">
-  <link rel="stylesheet" href="./navigation.css?v=20261203-responsive">
-  <link rel="stylesheet" href="./scroll-motion.css?v=20261203-board-scroll">
-  <script src="./script.js?v=20261203-viewport-chapters" defer></script>
+  <link rel="stylesheet" href="./navigation.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./scroll-motion.css?v=20261210-portfolio">
+  <script src="./script.js?v=20261210-portfolio" defer></script>
   <script src="./software.js?v=20261202-journal" defer></script>
-  <script src="./research-visual.js?v=20261203-board-scroll" defer></script>
   <noscript><style>.masthead .languages { display: none; }</style></noscript>
 </head>
 <body id="top">
@@ -27,37 +26,10 @@
         <span>Justin JU</span>
       </a>
       <nav class="site-navigation" aria-label="站点导航 / Site navigation">
-        <details class="site-directory">
-          <summary class="directory-toggle"><span lang="zh-CN" data-copy="zh">目录</span><span lang="en" data-copy="en">Menu</span></summary>
-          <div class="nav-groups">
-            <details class="nav-group" open>
-              <summary><span lang="zh-CN" data-copy="zh">研究</span><span lang="en" data-copy="en">Research</span></summary>
-              <ul class="nav-options">
-                <li><a href="#state-placement"><span lang="zh-CN" data-copy="zh">两步解码实验</span><span lang="en" data-copy="en">Two-step decode experiment</span></a></li>
-                <li><a href="./archive.html#bert"><span lang="zh-CN" data-copy="zh">BERT FFN 计时</span><span lang="en" data-copy="en">Timing the BERT FFN</span></a></li>
-                <li><a href="./archive.html#research"><span lang="zh-CN" data-copy="zh">全部研究笔记</span><span lang="en" data-copy="en">All research notes</span></a></li>
-              </ul>
-            </details>
-            <details class="nav-group" open>
-              <summary><span lang="zh-CN" data-copy="zh">作品</span><span lang="en" data-copy="en">Projects</span></summary>
-              <ul class="nav-options">
-                <li><a href="#capstone"><span lang="zh-CN" data-copy="zh">RISC-V 与 FPGA</span><span lang="en" data-copy="en">RISC-V and FPGA</span></a></li>
-                <li><a href="#software"><span lang="zh-CN" data-copy="zh">软件作品</span><span lang="en" data-copy="en">Software projects</span></a></li>
-                <li><a href="./archive.html#engineering"><span lang="zh-CN" data-copy="zh">全部工程项目</span><span lang="en" data-copy="en">All engineering projects</span></a></li>
-              </ul>
-            </details>
-            <details class="nav-group" open>
-              <summary><span lang="zh-CN" data-copy="zh">经历</span><span lang="en" data-copy="en">Background</span></summary>
-              <ul class="nav-options">
-                <li><a href="#about"><span lang="zh-CN" data-copy="zh">关于我</span><span lang="en" data-copy="en">About me</span></a></li>
-                <li><a href="./archive.html#learning"><span lang="zh-CN" data-copy="zh">校园与写作</span><span lang="en" data-copy="en">Campus and writing</span></a></li>
-                <li><a href="./archive.html#student-honors"><span lang="zh-CN" data-copy="zh">荣誉记录</span><span lang="en" data-copy="en">Honours</span></a></li>
-                <li><a href="#contact"><span lang="zh-CN" data-copy="zh">联系</span><span lang="en" data-copy="en">Contact</span></a></li>
-              </ul>
-            </details>
-            <a class="nav-archive" href="./archive.html"><span lang="zh-CN" data-copy="zh">归档</span><span lang="en" data-copy="en">Archive</span></a>
-          </div>
-        </details>
+        <a href="#notes"><span lang="zh-CN" data-copy="zh">研究</span><span lang="en" data-copy="en">Research</span></a>
+        <a href="#software"><span lang="zh-CN" data-copy="zh">工程</span><span lang="en" data-copy="en">Engineering</span></a>
+        <a href="#about"><span lang="zh-CN" data-copy="zh">关于</span><span lang="en" data-copy="en">About</span></a>
+        <a href="./archive.html"><span lang="zh-CN" data-copy="zh">档案</span><span lang="en" data-copy="en">Archive</span></a>
       </nav>
       <div class="languages" role="group" aria-label="语言 / Language">
         <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="true">中文</button>
@@ -68,8 +40,17 @@
 
     <main>
       <section class="profile-cover" aria-labelledby="profile-name">
+        <div class="profile-intro">
+          <p class="profile-affiliation"><span data-copy="zh" lang="zh-CN">香港城市大学 · CALAS · MPhil</span><span data-copy="en" lang="en">City University of Hong Kong · CALAS · MPhil</span></p>
+          <h1 id="profile-name"><span data-copy="zh" lang="zh-CN">巨嘉兴 <small lang="en">Jiaxing Ju</small></span><span data-copy="en" lang="en">Jiaxing Ju <small lang="zh-CN">巨嘉兴</small></span></h1>
+          <p class="profile-deck" data-reading-anchor><span data-copy="zh" lang="zh-CN">我研究 RISC-V 上的 AI 推理，关注片上存储与数据搬运。</span><span data-copy="en" lang="en">I study AI inference on RISC-V, focusing on on-chip memory and data movement.</span></p>
+          <a class="research-action" href="#notes"><span data-copy="zh" lang="zh-CN">查看代表研究</span><span data-copy="en" lang="en">Explore selected research</span><span aria-hidden="true">↓</span></a>
+        </div>
         <a class="cover-art" href="./assets/state-study.webp">
-          <img src="./assets/state-study.webp" width="1514" height="1039" fetchpriority="high" alt="查看巨嘉兴的标识原图：两片交叠的黑白线纹和一笔朱红" data-alt-en="View Jiaxing Ju’s original mark: two overlapping fields of black lines and a single red stroke">
+          <picture>
+            <source media="(width &lt; 900px)" srcset="./assets/state-study-720.webp" width="720" height="494">
+            <img src="./assets/state-study-1280.webp" width="1280" height="878" fetchpriority="high" alt="查看巨嘉兴的标识原图：两片交叠的黑白线纹和一笔朱红" data-alt-en="View Jiaxing Ju’s original mark: two overlapping fields of black lines and a single red stroke">
+          </picture>
           <span class="cover-assembly" aria-hidden="true">
             <span class="cover-plates">
               <span class="cover-plate cover-plate--left"></span>
@@ -78,12 +59,6 @@
             <span class="cover-signal"></span>
           </span>
         </a>
-        <div class="profile-intro">
-          <p class="profile-affiliation"><span data-copy="zh" lang="zh-CN">香港城市大学 · CALAS · MPhil</span><span data-copy="en" lang="en">City University of Hong Kong · CALAS · MPhil</span></p>
-          <h1 id="profile-name"><span data-copy="zh" lang="zh-CN">巨嘉兴 <small lang="en">Jiaxing Ju</small></span><span data-copy="en" lang="en">Jiaxing Ju <small lang="zh-CN">巨嘉兴</small></span></h1>
-          <p class="profile-deck" data-reading-anchor><span data-copy="zh" lang="zh-CN">我研究 RISC-V 上的 AI 推理，关注片上存储与数据搬运。</span><span data-copy="en" lang="en">I study AI inference on RISC-V, focusing on on-chip memory and data movement.</span></p>
-          <a class="research-action" href="#notes"><span data-copy="zh" lang="zh-CN">看两步解码实验</span><span data-copy="en" lang="en">Explore the decode experiment</span><span aria-hidden="true">↓</span></a>
-        </div>
       </section>
 
       <section class="research-feature" id="notes" aria-labelledby="question" tabindex="-1">
@@ -114,8 +89,6 @@
               <svg class="state-diagram" viewBox="0 0 200 70" preserveAspectRatio="none" focusable="false">
                 <path class="path-host" d="M2 52V18H190V50m-4-5 4 6 4-6"/>
                 <path class="path-chip" d="M2 52h194m-6-5 6 5-6 5"/>
-                <path class="route-pulse" data-path="writeback" d="M2 52V18H190V50" pathLength="1" fill="none"/>
-                <path class="route-pulse" data-path="resident" d="M2 52H196" pathLength="1" fill="none"/>
               </svg>
               <span class="state-memory"><span data-copy="zh" lang="zh-CN">主机内存</span><span data-copy="en" lang="en">Host memory</span></span>
             </div>
@@ -193,9 +166,9 @@
             <p data-reading-anchor><span data-copy="zh" lang="zh-CN">订阅面板给出当前额度，我想再看清每周、每月的用量变化，也想知道本机的 Codex 记录能否对上。</span><span data-copy="en" lang="en">A subscription dashboard tells me how much quota is left. I wanted to see how usage changed week to week and check the totals against local Codex records.</span></p>
             <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在 rygel 的 AIUsageTracker v2.4.6 上做了 Windows 面板，把额度采样存进 SQLite，并加入离线对账。首个 x64 版本于 2026 年 12 月 2 日发布。</span><span data-copy="en" lang="en">I built a Windows panel on rygel’s AIUsageTracker v2.4.6, archived quota readings in SQLite and added offline reconciliation. I released the first x64 package on 2 December 2026.</span></p>
             <div class="software-actions">
-              <p class="software-meta" lang="en">AIUsageTracker Desktop · Windows x64 · v0.1.0</p>
+              <p class="software-meta" lang="en">AIUsageTracker Desktop · Windows x64</p>
               <div class="link-group">
-                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/tag/v0.1.0"><span data-copy="zh" lang="zh-CN">获取 Windows 版本</span><span data-copy="en" lang="en">Get the Windows release</span></a>
+                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/latest"><span data-copy="zh" lang="zh-CN">获取 Windows x64 最新版</span><span data-copy="en" lang="en">Latest Windows x64 release</span></a>
                 <a class="text-link" href="archive.html#aiusagetracker"><span data-copy="zh" lang="zh-CN">项目档案</span><span data-copy="en" lang="en">Project record</span></a>
               </div>
             </div>
