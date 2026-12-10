@@ -48,7 +48,7 @@ img { max-width: 100%; }
 :is(section, article, footer)[tabindex="-1"]:focus-visible { outline: none; }
 :is(section, article, footer)[tabindex="-1"]:focus-visible > :is(h1, h2, h3),
 :is(section, article)[tabindex="-1"]:focus-visible > :is(header, .research-intro, .background-opening, .archive-entry-content, .project-copy, .software-story) > :is(h1, h2, h3),
-.hardware-case:focus-visible .hardware-copy h2 {
+.hardware-case:focus-visible .hardware-copy h3 {
   text-decoration-line: underline;
   text-decoration-color: var(--oxide);
   text-decoration-thickness: 1px;
@@ -72,6 +72,19 @@ img { max-width: 100%; }
   border-block-start: 1px solid var(--rule);
   padding-block: var(--section-space);
 }
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-caption) var(--space-flow);
+}
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.section-heading > a { font-size: .9rem; }
 
 .link-group {
   display: flex;

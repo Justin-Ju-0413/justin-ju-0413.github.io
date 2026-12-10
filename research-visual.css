@@ -59,6 +59,14 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-group) clamp(2rem, 6vw, 6rem);
 }
+.research-selection {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 5rem);
+}
+.research-selection > article + article {
+  padding-block-start: clamp(2.25rem, 5vw, 5rem);
+  border-block-start: 1px solid var(--rule);
+}
 .research-feature { align-items: center; }
 .hardware-case .hardware-dateline,
 .state-method,
@@ -67,7 +75,7 @@
   letter-spacing: .04em;
   color: #675b50;
 }
-.research-feature h2 {
+.research-feature h3 {
   margin: 0;
   color: var(--ink);
   font-size: clamp(2.2rem, 3.8vw, 3.85rem);
@@ -84,7 +92,6 @@
   line-height: 1.72;
   text-wrap: balance;
 }
-.research-term { white-space: nowrap; }
 .research-action {
   display: inline-flex;
   min-height: 44px;
@@ -231,7 +238,7 @@
 .state-result strong { color: var(--oxide); }
 @media (max-width: 880px) {
   .research-feature, .hardware-case { grid-template-columns: minmax(0, 1fr); }
-  .research-feature h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
+  .research-feature h3 { font-size: clamp(2rem, 6vw, 3.2rem); }
   .research-title-line { display: inline; }
 }
 @media (width < 900px) {

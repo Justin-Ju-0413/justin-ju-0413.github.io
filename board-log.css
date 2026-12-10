@@ -1,6 +1,6 @@
 .hardware-case { align-items: start; }
 .hardware-case .hardware-dateline { margin-block-end: var(--space-caption); }
-.hardware-case h2 {
+.hardware-case h3 {
   margin: 0;
   color: var(--ink);
   font-weight: 500;
@@ -51,7 +51,7 @@
   font: .75rem/1.2 var(--mono);
   color: #72675c;
 }
-.hardware-case .board-outcome {
+.board-outcome {
   max-inline-size: var(--reading-width);
   color: var(--ink);
   font-size: 1rem;
@@ -90,6 +90,7 @@
 }
 .board-log th[scope="row"] { font-weight: 400; }
 .board-log th:first-child { text-align: start; }
+.board-log tbody { font-family: var(--mono); }
 .board-source-links {
   display: flex;
   flex-wrap: wrap;
