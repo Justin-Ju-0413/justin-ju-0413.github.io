@@ -47,7 +47,7 @@ img { max-width: 100%; }
    even when the section extends beyond the viewport. */
 :is(section, article, footer)[tabindex="-1"]:focus-visible { outline: none; }
 :is(section, article, footer)[tabindex="-1"]:focus-visible > :is(h1, h2, h3),
-:is(section, article)[tabindex="-1"]:focus-visible > :is(header, .research-intro, .background-opening, .archive-entry-content, .project-copy, .software-story) > :is(h1, h2, h3),
+:is(section, article)[tabindex="-1"]:focus-visible > :is(header, .research-intro, .background-opening, .archive-entry-content, .project-copy, .software-copy) > :is(h1, h2, h3),
 .hardware-case:focus-visible .hardware-copy h3 {
   text-decoration-line: underline;
   text-decoration-color: var(--oxide);

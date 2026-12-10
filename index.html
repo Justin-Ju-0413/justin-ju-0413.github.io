@@ -6,16 +6,26 @@
   <meta name="description" content="巨嘉兴（Jiaxing Ju，Justin JU）的个人主页。记录香港城市大学 CALAS 的 RISC-V 推理研究、华南理工的嵌入式系统与 FPGA 项目，以及本地优先的软件作品。" data-en="Jiaxing Ju (Justin JU), MPhil student in the CALAS group at City University of Hong Kong. Research on RISC-V inference, embedded systems and FPGA work at SCUT, and local-first software projects.">
   <meta name="theme-color" content="#f7f5f0">
   <title data-en="Justin JU · Research Notes">Justin JU · 研究笔记</title>
+  <link rel="canonical" href="https://justin-ju-0413.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Justin JU">
+  <meta property="og:title" content="巨嘉兴 Jiaxing Ju · RISC-V Research">
+  <meta property="og:description" content="香港城市大学 CALAS MPhil，研究 RISC-V AI 推理。 CityUHK CALAS MPhil studying RISC-V inference.">
+  <meta property="og:url" content="https://justin-ju-0413.github.io/">
+  <meta property="og:image" content="https://justin-ju-0413.github.io/assets/share-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="巨嘉兴 Jiaxing Ju，研究方向与黑白线纹标识 / Research interests and the linework mark.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
   <link rel="stylesheet" href="./styles.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./research-visual.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./campus.css?v=20261203-responsive">
-  <link rel="stylesheet" href="./software.css?v=20261203-details">
+  <link rel="stylesheet" href="./software.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./board-log.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./navigation.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./scroll-motion.css?v=20261210-portfolio">
   <script src="./script.js?v=20261210-portfolio" defer></script>
-  <script src="./software.js?v=20261202-journal" defer></script>
   <noscript><style>.masthead .languages { display: none; }</style></noscript>
 </head>
 <body id="top">
@@ -69,7 +79,7 @@
         <article class="research-feature" aria-labelledby="question">
           <div class="research-intro">
             <h3 id="question"><span data-copy="zh" lang="zh-CN"><span class="research-title-line">什么值得</span>留在片上？</span><span data-copy="en" lang="en"><span class="research-title-line">What should</span> stay on chip?</span></h3>
-            <p class="research-deck" data-reading-anchor><span lang="zh-CN" data-copy="zh">在 Gemmini 的两步 RTL 仿真中，240 B 合成状态留在片上，逐步回写的 719 周期降到 552 周期。</span><span lang="en" data-copy="en">In a two-step Gemmini RTL simulation with 240 bytes of synthetic state, on-chip residency reduced execution from 719 to 552 cycles.</span></p>
+            <p class="research-deck" data-reading-anchor><span lang="zh-CN" data-copy="zh">在 Gemmini 的两步 RTL 仿真里，逐步回写 240 B 合成状态用了 719 周期，片上驻留用了 552 周期。</span><span lang="en" data-copy="en">In a two-step Gemmini RTL simulation with 240 bytes of synthetic state, on-chip residency reduced execution from 719 to 552 cycles.</span></p>
             <a class="research-action" href="./mamba-2.html"><span lang="zh-CN" data-copy="zh">阅读 Mamba-2 案例</span><span lang="en" data-copy="en">Read the Mamba-2 case study</span><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 8h16m-6-6 6 6-6 6"/></svg></a>
           </div>
           <figure class="state-study" id="state-placement" aria-labelledby="notes-title" tabindex="-1">
@@ -156,101 +166,44 @@
         </article>
       </section>
 
-      <section class="software editorial" id="software" aria-labelledby="software-title" tabindex="-1">
-        <header class="software-header">
-          <h2 id="software-title"><span data-copy="zh" lang="zh-CN">软件作品</span><span data-copy="en" lang="en">Software</span></h2>
-          <a class="text-link" href="archive.html#engineering"><span data-copy="zh" lang="zh-CN">全部工程作品</span><span data-copy="en" lang="en">All engineering projects</span></a>
+      <section class="software" id="software" aria-labelledby="software-title" tabindex="-1">
+        <header class="section-heading">
+          <h2 id="software-title"><span lang="zh-CN" data-copy="zh">软件作品</span><span lang="en" data-copy="en">Software</span></h2>
+          <a class="text-link" href="./archive.html#engineering"><span lang="zh-CN" data-copy="zh">全部工程作品</span><span lang="en" data-copy="en">All engineering projects</span></a>
         </header>
-        <div class="software-tabs" role="tablist" aria-labelledby="software-title" hidden>
-          <button type="button" role="tab" id="tab-aiusagetracker" aria-controls="preview-aiusagetracker" aria-selected="true" lang="en">AIUsageTracker</button>
-          <button type="button" role="tab" id="tab-aihome" aria-controls="preview-aihome" aria-selected="false" tabindex="-1" lang="en">AIHome</button>
-          <button type="button" role="tab" id="tab-moneynote" aria-controls="preview-moneynote" aria-selected="false" tabindex="-1" lang="en">MoneyNote</button>
-          <button type="button" role="tab" id="tab-rigui" aria-controls="preview-rigui" aria-selected="false" tabindex="-1"><span data-copy="zh" lang="zh-CN">日规 Rigui</span><span data-copy="en" lang="en">Rigui</span></button>
-        </div>
-        <article class="software-panel" id="preview-aiusagetracker">
-          <div class="software-story">
-            <h3><span data-copy="zh" lang="zh-CN">哪些模型用掉了这个月的 token？</span><span data-copy="en" lang="en">Which models used this month’s tokens?</span></h3>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">订阅面板给出当前额度，我想再看清每周、每月的用量变化，也想知道本机的 Codex 记录能否对上。</span><span data-copy="en" lang="en">A subscription dashboard tells me how much quota is left. I wanted to see how usage changed week to week and check the totals against local Codex records.</span></p>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在 rygel 的 AIUsageTracker v2.4.6 上做了 Windows 面板，把额度采样存进 SQLite，并加入离线对账。首个 x64 版本于 2026 年 12 月 2 日发布。</span><span data-copy="en" lang="en">I built a Windows panel on rygel’s AIUsageTracker v2.4.6, archived quota readings in SQLite and added offline reconciliation. I released the first x64 package on 2 December 2026.</span></p>
-            <div class="software-actions">
-              <p class="software-meta" lang="en">AIUsageTracker Desktop · Windows x64</p>
-              <div class="link-group">
-                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/latest"><span data-copy="zh" lang="zh-CN">获取 Windows x64 最新版</span><span data-copy="en" lang="en">Latest Windows x64 release</span></a>
-                <a class="text-link" href="archive.html#aiusagetracker"><span data-copy="zh" lang="zh-CN">项目档案</span><span data-copy="en" lang="en">Project record</span></a>
-              </div>
-            </div>
+
+        <article class="software-project" id="preview-aiusagetracker" aria-labelledby="tab-aiusagetracker">
+          <div class="software-copy">
+            <h3 id="tab-aiusagetracker">AIUsageTracker Desktop</h3>
+            <p><span lang="zh-CN" data-copy="zh">我为 AIUsageTracker 做了 Windows 面板，用 SQLite 保存订阅额度，并用本机日志离线对账 Codex 用量。</span><span lang="en" data-copy="en">I built a Windows dashboard for AIUsageTracker that stores subscription quota in SQLite and reconciles Codex usage with local logs offline.</span></p>
+            <a class="text-link outward software-action" href="https://github.com/Justin-Ju-0413/AIUsageTracker-Desktop/releases/latest"><span lang="zh-CN" data-copy="zh">获取 Windows x64 最新版</span><span lang="en" data-copy="en">Latest Windows x64 release</span></a>
           </div>
-          <figure class="software-figure portrait tracker-figure">
-            <div class="software-image">
-              <img src="./assets/projects/aiusagetracker-dashboard.png" width="460" height="850" alt="AIUsageTracker Windows 面板，上方是订阅额度，下方是用量趋势和分模型明细" data-alt-en="The AIUsageTracker Windows panel with subscription quota, a usage trend and model-level totals" loading="lazy" decoding="async">
-              <div class="software-detail" aria-hidden="true">
-                <span><span data-copy="zh" lang="zh-CN">局部 · 按月查看 token 用量</span><span data-copy="en" lang="en">Detail · monthly token usage</span></span>
-                <div class="tracker-crop"></div>
-              </div>
-            </div>
-            <figcaption id="aiusagetracker-caption"><span data-copy="zh" lang="zh-CN">Windows 桌面面板，图中为合成演示数据。</span><span data-copy="en" lang="en">The Windows dashboard, shown with synthetic usage data.</span> <a class="software-zoom text-link" href="./assets/projects/aiusagetracker-dashboard.png"><span data-copy="zh" lang="zh-CN">查看原图</span><span data-copy="en" lang="en">Full-size image</span></a></figcaption>
+          <figure class="software-figure">
+            <a class="software-screenshot" href="./assets/projects/aiusagetracker-dashboard.png">
+              <img src="./assets/projects/aiusagetracker-dashboard.png" width="460" height="850" alt="查看原图：AIUsageTracker Windows 面板，显示订阅额度、用量趋势与分模型明细" data-alt-en="Open the full-size AIUsageTracker Windows dashboard, showing quota, usage trends and model-level totals" loading="lazy" decoding="async">
+            </a>
+            <figcaption id="aiusagetracker-caption"><span lang="zh-CN" data-copy="zh">Windows 面板 · 合成演示数据</span><span lang="en" data-copy="en">Windows dashboard · synthetic usage data</span></figcaption>
           </figure>
         </article>
-        <article class="software-panel" id="preview-aihome">
-          <div class="software-story">
-            <h3><span data-copy="zh" lang="zh-CN">把散落的智能体放到一张看板上</span><span data-copy="en" lang="en">A single board for scattered agents</span></h3>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">智能体和技能分散在不同目录里。配置多了，我很难记清一个智能体用到哪些技能。</span><span data-copy="en" lang="en">My agents and skills live in different folders. As the collection grew, it got harder to remember which skills each agent used.</span></p>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我让 AIHome 从本机读取 <code>AGENTS.md</code> 和 <code>SKILL.md</code>，把配置做成能拖动的卡片，再用关系图显示依赖。v0.1.1 的发布记录列出 96 项 Chromium 端到端测试。</span><span data-copy="en" lang="en">I built AIHome to read local <code>AGENTS.md</code> and <code>SKILL.md</code> files, turn them into draggable cards and map their dependencies. The v0.1.1 release records 96 Chromium end-to-end tests.</span></p>
-            <div class="software-actions">
-              <p class="software-meta"><span data-copy="zh" lang="zh-CN">AIHome · 本地看板 · v0.1.1</span><span data-copy="en" lang="en">AIHome · Local workspace · v0.1.1</span></p>
-              <div class="link-group">
-                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/aihome/releases/tag/v0.1.1"><span data-copy="zh" lang="zh-CN">查看版本与测试</span><span data-copy="en" lang="en">See the release and tests</span></a>
-                <a class="text-link" href="archive.html#aihome"><span data-copy="zh" lang="zh-CN">项目档案</span><span data-copy="en" lang="en">Project record</span></a>
-              </div>
-            </div>
+
+        <article class="software-project" id="preview-aihome" aria-labelledby="tab-aihome">
+          <div class="software-copy">
+            <h3 id="tab-aihome">AIHome</h3>
+            <p><span lang="zh-CN" data-copy="zh">把散落在本机的智能体和技能定义整理进同一个看板，也能通过关系图追踪依赖。</span><span lang="en" data-copy="en">It brings local agent and skill definitions into one board and maps their dependencies in a graph.</span></p>
+            <a class="text-link outward software-action" href="https://github.com/Justin-Ju-0413/aihome/releases/tag/v0.1.1"><span lang="zh-CN" data-copy="zh">查看发布与测试</span><span lang="en" data-copy="en">See the release and tests</span></a>
           </div>
-          <figure class="software-figure square">
-            <div class="software-image">
-              <img src="./assets/projects/aihome-board.png" width="837" height="787" alt="AIHome 看板，三列分组中有四张智能体和技能卡片" data-alt-en="The AIHome board, with four agent and skill cards across three group columns" loading="lazy" decoding="async">
-            </div>
-            <figcaption id="aihome-caption"><span data-copy="zh" lang="zh-CN">本地智能体与技能的卡片分组。</span><span data-copy="en" lang="en">Agents and skills grouped on the local board.</span> <a class="software-zoom text-link" href="./assets/projects/aihome-board.png"><span data-copy="zh" lang="zh-CN">查看原图</span><span data-copy="en" lang="en">Full-size image</span></a></figcaption>
+          <figure class="software-figure">
+            <a class="software-screenshot" href="./assets/projects/aihome-board.png">
+              <img src="./assets/projects/aihome-board.png" width="837" height="787" alt="查看原图：AIHome 的智能体和技能看板" data-alt-en="Open the full-size AIHome board of agents and skills" loading="lazy" decoding="async">
+            </a>
+            <figcaption id="aihome-caption"><span lang="zh-CN" data-copy="zh">本地智能体与技能看板</span><span lang="en" data-copy="en">Local board for agents and skills</span></figcaption>
           </figure>
         </article>
-        <article class="software-panel" id="preview-moneynote">
-          <div class="software-story">
-            <h3><span data-copy="zh" lang="zh-CN">「午餐花了 35」，确认就能入账</span><span data-copy="en" lang="en">A lunch expense in one sentence</span></h3>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我想随手写一句话记账，也想让旧账单导进来以后能和新记录一起查。</span><span data-copy="en" lang="en">I wanted to jot down an expense in a sentence and search it alongside entries imported from older bills.</span></p>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我在 MoneyNote 里用本地规则识别金额和类别，确认后写入账本。导入时会检查重复记录。v1.7.0 加入按索引筛选和月度对比，可以回看上月和去年同月。</span><span data-copy="en" lang="en">I built local rules to extract an amount and category, then wait for confirmation before saving. Imports check for duplicates. In v1.7.0 I added indexed filters and comparisons with last month and the same month a year earlier.</span></p>
-            <div class="software-actions">
-              <p class="software-meta"><span data-copy="zh" lang="zh-CN">MoneyNote · 本地账本 · v1.7.0</span><span data-copy="en" lang="en">MoneyNote · Local ledger · v1.7.0</span></p>
-              <div class="link-group">
-                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/moneynote/blob/6e98c059136f2eb70ff84e63f8e4c0caa0de1fec/public/sample-data.csv"><span data-copy="zh" lang="zh-CN">打开示例账单</span><span data-copy="en" lang="en">Open the sample ledger</span></a>
-                <a class="text-link" href="archive.html#moneynote"><span data-copy="zh" lang="zh-CN">项目档案</span><span data-copy="en" lang="en">Project record</span></a>
-              </div>
-            </div>
-          </div>
-          <figure class="software-figure wide">
-            <div class="software-image">
-              <img src="./assets/projects/moneynote-home.png" width="1633" height="921" alt="MoneyNote 首页，含自然语言录入和午餐、交通两笔支出" data-alt-en="The MoneyNote home screen with a natural-language input and two entries for lunch and transit" loading="lazy" decoding="async">
-            </div>
-            <figcaption id="moneynote-caption"><span data-copy="zh" lang="zh-CN">在本机录入日常支出。</span><span data-copy="en" lang="en">Entering everyday expenses on the device.</span> <a class="software-zoom text-link" href="./assets/projects/moneynote-home.png"><span data-copy="zh" lang="zh-CN">查看原图</span><span data-copy="en" lang="en">Full-size image</span></a></figcaption>
-          </figure>
-        </article>
-        <article class="software-panel" id="preview-rigui">
-          <div class="software-story">
-            <h3><span data-copy="zh" lang="zh-CN">把一句安排写进日历</span><span data-copy="en" lang="en">From a sentence to a calendar entry</span></h3>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">临时约定常常只有一句话。我想把它放进日历，马上知道时间有没有冲突。</span><span data-copy="en" lang="en">A last-minute plan often arrives as a single sentence. I wanted to put it on my calendar and see whether it clashed with anything else.</span></p>
-            <p data-reading-anchor><span data-copy="zh" lang="zh-CN">我做的日规在本机保存日程，检查时间冲突，可以导出 ICS。接入自选 AI 服务后可以用自然语言添加安排。v1.7.0 加入离线支持，已载入的日历也能断网查看。</span><span data-copy="en" lang="en">I built Rigui to keep events on the device, check for overlaps and export ICS files. Connecting an AI provider enables natural-language entry. In v1.7.0 I added offline access to the loaded calendar.</span></p>
-            <div class="software-actions">
-              <p class="software-meta"><span data-copy="zh" lang="zh-CN">日规 Rigui · 日程应用 · v1.7.0</span><span data-copy="en" lang="en">Rigui · Calendar app · v1.7.0</span></p>
-              <div class="link-group">
-                <a class="software-action text-link outward" href="https://github.com/Justin-Ju-0413/rigui/releases/tag/v1.7.0"><span data-copy="zh" lang="zh-CN">查看离线版本说明</span><span data-copy="en" lang="en">See the offline release</span></a>
-                <a class="text-link" href="archive.html#rigui"><span data-copy="zh" lang="zh-CN">项目档案</span><span data-copy="en" lang="en">Project record</span></a>
-              </div>
-            </div>
-          </div>
-          <figure class="software-figure portrait">
-            <div class="software-image">
-              <img src="./assets/projects/rigui-month.png" width="393" height="852" alt="日规手机月历，可切换月份或添加日程" data-alt-en="The Rigui mobile month view, with month navigation and an add-event button" loading="lazy" decoding="async">
-            </div>
-            <figcaption id="rigui-caption"><span data-copy="zh" lang="zh-CN">日规在手机上的月历视图。</span><span data-copy="en" lang="en">Rigui’s month view on a phone.</span> <a class="software-zoom text-link" href="./assets/projects/rigui-month.png"><span data-copy="zh" lang="zh-CN">查看原图</span><span data-copy="en" lang="en">Full-size image</span></a></figcaption>
-          </figure>
-        </article>
+
+        <ul class="software-archive-links">
+          <li id="preview-moneynote"><a class="text-link" id="tab-moneynote" href="./archive.html#moneynote"><span id="moneynote-caption">MoneyNote</span></a></li>
+          <li id="preview-rigui"><a class="text-link" id="tab-rigui" href="./archive.html#rigui"><span id="rigui-caption"><span lang="zh-CN" data-copy="zh">日规 Rigui</span><span lang="en" data-copy="en">Rigui</span></span></a></li>
+        </ul>
       </section>
 
       <section class="background-feature" id="about" aria-labelledby="about-title" tabindex="-1">

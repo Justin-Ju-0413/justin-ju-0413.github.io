@@ -34,10 +34,7 @@
       if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
       target.focus({ preventScroll: true });
     }
-    const chapter = target.matches(".software-panel, .software-tabs [role='tab']")
-      ? target.closest("main > section")
-      : null;
-    (chapter || target).scrollIntoView({ block: "start", behavior: "instant" });
+    target.scrollIntoView({ block: "start", behavior: "instant" });
   }
   window.addEventListener("hashchange", () => requestAnimationFrame(focusFragment));
   // A second click on the same fragment can reopen a disclosure without a hashchange.

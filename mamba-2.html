@@ -6,6 +6,17 @@
   <meta name="description" content="Gemmini 两步 RTL 仿真中，240 B 合成状态逐步回写用时 719 周期，片上驻留用时 552 周期。" data-en="In a Gemmini RTL simulation with 240 bytes of synthetic state, two decode steps took 719 cycles with writeback and 552 with on-chip residency.">
   <meta name="theme-color" content="#f7f5f0">
   <title data-en="Where should the state live during Mamba-2 decoding? · Justin JU">Mamba-2 解码时，状态该放在哪里？ · Justin JU</title>
+  <link rel="canonical" href="https://justin-ju-0413.github.io/mamba-2.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Justin JU">
+  <meta property="og:title" content="Mamba-2 状态放置 / State placement · Justin JU">
+  <meta property="og:description" content="240 B 合成状态的两步 RTL 仿真。 719 to 552 cycles in a two-step RTL simulation.">
+  <meta property="og:url" content="https://justin-ju-0413.github.io/mamba-2.html">
+  <meta property="og:image" content="https://justin-ju-0413.github.io/assets/share-mamba.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="240 B 两步仿真的两条柱状图 / Two bars comparing 719 and 552 cycles.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
   <link rel="stylesheet" href="./styles.css?v=20261210-portfolio">
   <link rel="stylesheet" href="./navigation.css?v=20261210-portfolio">
@@ -49,7 +60,6 @@
         </div>
         <section class="case-section" id="experiment" aria-labelledby="experiment-title">
           <h2 id="experiment-title"><span lang="zh-CN" data-copy="zh">方法与结果</span><span lang="en" data-copy="en">Method and results</span></h2>
-          <p data-reading-anchor><span lang="zh-CN" data-copy="zh">我在同一个 240 B 合成状态上比较两种放置方式。一种在第一步结束后把状态写回主机内存，第二步再读入。另一种把状态留在片上，供第二步直接复用。我核对两次运行的输出，并比较两步执行的总周期。</span><span lang="en" data-copy="en">I compared two placements for the same 240 bytes of synthetic state. One writes the state to host memory after the first step and reads it back in the second. The other keeps it on chip for direct reuse. I checked the outputs and compared the total cycles across both steps.</span></p>
           <figure class="state-study" id="state-placement" aria-labelledby="notes-title" tabindex="-1">
             <figcaption id="state-study-caption">
               <span class="state-title" id="notes-title"><span data-copy="zh" lang="zh-CN">两步解码的状态路径</span><span data-copy="en" lang="en">Two decode steps, two state paths</span></span>
@@ -82,6 +92,7 @@
               <span data-explanation="writeback"><span data-copy="zh" lang="zh-CN">第一步写回主机内存，第二步重新读入。</span><span data-copy="en" lang="en">Step one writes the state to host memory. Step two reads it back.</span></span>
             </p>
           </figure>
+          <p data-reading-anchor><span lang="zh-CN" data-copy="zh">我在同一个 240 B 合成状态上比较两种放置方式。一种在第一步结束后把状态写回主机内存，第二步再读入。另一种把状态留在片上，供第二步直接复用。我核对两次运行的输出，并比较两步执行的总周期。</span><span lang="en" data-copy="en">I compared two placements for the same 240 bytes of synthetic state. One writes the state to host memory after the first step and reads it back in the second. The other keeps it on chip for direct reuse. I checked the outputs and compared the total cycles across both steps.</span></p>
         </section>
         <section class="case-section" id="limits" aria-labelledby="limits-title">
           <h2 id="limits-title"><span lang="zh-CN" data-copy="zh">对照实验与适用范围</span><span lang="en" data-copy="en">Controls and scope</span></h2>

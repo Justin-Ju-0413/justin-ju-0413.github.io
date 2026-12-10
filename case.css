@@ -59,6 +59,7 @@
 }
 .case-section > p, .case-observations dd { max-inline-size: var(--reading-width); }
 .case-section > :is(figure, details, a) { margin-block-start: var(--space-flow); }
+.case-section > figure + p { margin-block-start: var(--space-flow); }
 .case-section > a { display: inline-block; }
 .case-section .state-study {
   padding-block: var(--space-flow);

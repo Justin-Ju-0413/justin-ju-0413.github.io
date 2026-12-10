@@ -72,13 +72,6 @@
     update();
     input.focus();
   });
-  window.addEventListener("hashchange", () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target?.closest("[hidden]")) return;
-    input.value = "";
-    update();
-    target.scrollIntoView();
-  });
   window.addEventListener("pageshow", update);
   update();
   search.hidden = false;
