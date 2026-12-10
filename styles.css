@@ -19,7 +19,7 @@
   --mast-height: 4.5rem;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-synthesis: weight;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -30,8 +30,9 @@ body, h1, h2, h3, h4, p, figure { margin: 0; }
 body {
   min-width: 0;
   padding-block: var(--mast-inset) env(safe-area-inset-bottom, 0px);
+  font: 400 1.0625rem/1.65 var(--sans);
 }
-h1, h2, h3, h4 { font-weight: 500; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; }
 button, input, summary, a { color: inherit; }
 button, input { font: inherit; }
 button, summary { cursor: pointer; }
@@ -46,8 +47,8 @@ img { max-width: 100%; }
    even when the section extends beyond the viewport. */
 :is(section, article, footer)[tabindex="-1"]:focus-visible { outline: none; }
 :is(section, article, footer)[tabindex="-1"]:focus-visible > :is(h1, h2, h3),
-:is(section, article)[tabindex="-1"]:focus-visible > :is(header, .research-intro, .background-opening, .archive-entry-content, .project-copy, .software-story) > :is(h1, h2, h3),
-.hardware-case:focus-visible .hardware-copy h2 {
+:is(section, article)[tabindex="-1"]:focus-visible > :is(header, .research-intro, .background-opening, .archive-entry-content, .project-copy, .software-copy) > :is(h1, h2, h3),
+.hardware-case:focus-visible .hardware-copy h3 {
   text-decoration-line: underline;
   text-decoration-color: var(--oxide);
   text-decoration-thickness: 1px;
@@ -62,27 +63,28 @@ img { max-width: 100%; }
 }
 :root.home-page {
   --sheet-width: clamp(80rem, calc(80rem + (100vw - 90rem) * .4), 86rem);
-  --chapter-height: max(0px, calc(100dvh - var(--mast-inset) - var(--mast-height)));
-  --chapter-padding: clamp(1.5rem, min(4vw, 6svh), 5rem);
-  scroll-padding-block-start: calc(var(--mast-inset) + var(--mast-height));
+  --cover-height: max(0px, calc(100svh - var(--mast-inset) - var(--mast-height)));
+  --section-space: clamp(2.5rem, 6vw, 6rem);
 }
 
-/* Short chapters fill the viewport. Longer chapters grow with their content. */
-.home-page main > section,
-.home-page .contact {
-  min-block-size: var(--chapter-height);
-  scroll-snap-align: start;
-}
 .home-page main > section:not(.profile-cover),
 .home-page .contact {
-  align-content: center;
-  padding-block: var(--chapter-padding);
+  border-block-start: 1px solid var(--rule);
+  padding-block: var(--section-space);
 }
-.home-page .software {
+.section-heading {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-caption) var(--space-flow);
 }
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.section-heading > a { font-size: .9rem; }
 
 .link-group {
   display: flex;
@@ -114,12 +116,10 @@ img { max-width: 100%; }
     --space-flow: clamp(.75rem, 3.3vw, 1rem);
     --space-group: clamp(1.5rem, 5vw, 2rem);
   }
+  body { font-size: 1rem; }
 }
 @media (max-width: 300px) {
   :root { --page-gutter: 1rem; }
-}
-@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-  .home-page { scroll-snap-type: y proximity; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

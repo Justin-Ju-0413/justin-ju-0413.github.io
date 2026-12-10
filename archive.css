@@ -8,15 +8,12 @@
 .archive-heading {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .85fr);
-  align-items: end;
-  gap: var(--space-group);
-  padding-block-end: var(--space-group);
+  gap: var(--space-flow);
+  padding-block-end: var(--space-flow);
   margin-block-end: var(--space-group);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .archive-title {
-  max-width: 18ch;
   font: 500 clamp(2.6rem, 5.2vw, 5.3rem)/1.08 var(--serif);
   letter-spacing: -.045em;
   text-wrap: balance;
@@ -24,22 +21,22 @@
 :root[lang="zh-CN"] .archive-title { letter-spacing: -.03em; }
 .archive-search {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-caption) var(--space-flow);
   font: 400 .85rem/1.5 var(--sans);
 }
 .archive-search label { font-weight: 600; }
 .archive-search-count {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   color: var(--muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .archive-search-field {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: center;
   min-height: 2.95rem;
@@ -91,7 +88,7 @@
   min-width: 0;
   grid-column: 2;
   container: archive-records / inline-size;
-  font: 400 clamp(1rem, 1.3vw, 1.15rem)/1.66 var(--serif);
+  font: 400 1em/1.66 var(--sans);
 }
 .archive-section:not([hidden]) ~ .archive-section { margin-block-start: calc(var(--space-group) * 1.75); }
 .archive-section-title {
@@ -137,6 +134,8 @@
   text-wrap: pretty;
 }
 :is(.archive-entry-content, .project-copy) > * + * { margin-block-start: var(--space-flow); }
+:is(.archive-entry-content, .project-copy) > .archive-summary { margin-block-start: .5rem; }
+:is(.archive-entry-content, .project-copy) > .archive-disclosure { margin-block-start: var(--space-caption); }
 .archive-body code { font: .84em var(--mono); }
 .archive-body ul { padding-inline-start: 1.4rem; }
 .archive-links, .project-links {
@@ -324,11 +323,10 @@
 }
 
 @media (max-width: 42rem) {
-  .archive-heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-flow);
-  }
   .archive-title { font-size: clamp(2.2rem, 7.7vw, 3.4rem); }
+  .archive-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .archive-search-count { grid-column: 2; }
+  .archive-search-field { grid-column: 1 / -1; grid-row: 2; }
   .archive-nav { column-gap: var(--space-caption); }
   .archive-nav a { padding-inline: 0; }
   .archive-entry-content h3, .project-copy h3 { font-size: clamp(1.4rem, 4.7vw, 1.8rem); }
@@ -340,11 +338,4 @@
   .archive-title { font-size: clamp(2rem, 5vw, 3rem); }
   .archive-nav { margin-block-end: var(--space-flow); }
   .scale-plot { grid-template-rows: clamp(5.5rem, 24svh, 8rem) 1.75em; }
-}
-
-@media (min-width: 36rem) and (max-height: 30rem) {
-  .archive-heading {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-  }
 }

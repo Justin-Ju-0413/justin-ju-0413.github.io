@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" class="case-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="将 4×4 INT8 阵列通过 NICE 接入蜂鸟 E203，修复译码后使用 Artix-7 逐张验证 LeNet-5 的十个指定 MNIST 输入。" data-en="I connected a 4×4 INT8 array to the Hummingbird E203 through NICE, corrected decoding and checked ten selected LeNet-5 inputs on Artix-7.">
+  <meta name="theme-color" content="#f7f5f0">
+  <title data-en="Reading handwritten digits with a RISC-V coprocessor · Justin JU">让 RISC-V 协处理器识别手写数字 · Justin JU</title>
+  <link rel="canonical" href="https://justin-ju-0413.github.io/risc-v-fpga.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Justin JU">
+  <meta property="og:title" content="RISC-V FPGA 板测 / FPGA board test · Justin JU">
+  <meta property="og:description" content="Artix-7 上逐张验证了十张指定 MNIST 输入。 Ten selected inputs checked on the Artix-7 board.">
+  <meta property="og:url" content="https://justin-ju-0413.github.io/risc-v-fpga.html">
+  <meta property="og:image" content="https://justin-ju-0413.github.io/assets/share-fpga.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FPGA 板测的十张 MNIST 输入 / Ten MNIST inputs used in the FPGA board test.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="./assets/site-mark.webp">
+  <link rel="stylesheet" href="./styles.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./navigation.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./research-visual.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./board-log.css?v=20261210-portfolio">
+  <link rel="stylesheet" href="./case.css?v=20261210-portfolio">
+  <script src="./script.js?v=20261210-portfolio" defer></script>
+  <noscript><style>.masthead .languages { display: none; }</style></noscript>
+</head>
+<body id="top">
+  <div class="sheet">
+    <header class="masthead">
+      <a class="site-signature" href="./index.html" lang="en">
+        <img class="site-mark" src="./assets/site-mark.webp" width="56" height="50" alt="">
+        <span>Justin JU</span>
+      </a>
+      <nav class="site-navigation" aria-label="站点导航 / Site navigation">
+        <a href="./index.html#notes" aria-current="true"><span lang="zh-CN" data-copy="zh">研究</span><span lang="en" data-copy="en">Research</span></a>
+        <a href="./index.html#software"><span lang="zh-CN" data-copy="zh">工程</span><span lang="en" data-copy="en">Engineering</span></a>
+        <a href="./index.html#about"><span lang="zh-CN" data-copy="zh">关于</span><span lang="en" data-copy="en">About</span></a>
+        <a href="./archive.html"><span lang="zh-CN" data-copy="zh">档案</span><span lang="en" data-copy="en">Archive</span></a>
+      </nav>
+      <div class="languages" role="group" aria-label="语言 / Language">
+        <button type="button" data-locale="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </header>
+    <main class="case-main">
+      <article aria-labelledby="case-title">
+        <header class="case-header">
+          <p class="case-context"><span lang="zh-CN" data-copy="zh">Artix-7 · FPGA 板测</span><span lang="en" data-copy="en">Artix-7 · FPGA board test</span></p>
+          <h1 id="case-title" class="case-title"><span lang="zh-CN" data-copy="zh">让 RISC-V 协处理器识别手写数字</span><span lang="en" data-copy="en">Reading handwritten digits with a RISC-V coprocessor</span></h1>
+          <p class="case-lead" data-reading-anchor><span lang="zh-CN" data-copy="zh">我把 4×4 INT8 乘加阵列接到蜂鸟 E203，通过 NICE 指令在 FPGA 上运行 LeNet-5。</span><span lang="en" data-copy="en">I connected a 4×4 INT8 multiply–accumulate array to the Hummingbird E203 and ran LeNet-5 on an FPGA using NICE instructions.</span></p>
+        </header>
+        <div class="case-result">
+          <p class="case-result-value"><strong>10 / 10</strong> <span lang="zh-CN" data-copy="zh">逐张匹配</span><span lang="en" data-copy="en">matched</span></p>
+          <div class="case-result-scope">
+            <p><span lang="zh-CN" data-copy="zh">十张指定 MNIST 输入 · LeNet-5 v8</span><span lang="en" data-copy="en">Ten selected MNIST inputs · LeNet-5 v8</span></p>
+            <p>Artix-7 A7-100T · <time datetime="2026-05-09"><span lang="zh-CN" data-copy="zh">2026 年 5 月 9 日</span><span lang="en" data-copy="en">9 May 2026</span></time></p>
+          </div>
+        </div>
+        <section class="case-section" id="decoder" aria-labelledby="decoder-title">
+          <h2 id="decoder-title"><span lang="zh-CN" data-copy="zh">译码修复</span><span lang="en" data-copy="en">Decoder fix</span></h2>
+          <p data-reading-anchor><span lang="zh-CN" data-copy="zh">调试时我发现，NICE 指令中的 rs2 向量索引 0 和 RISC-V 零寄存器 x0 使用相同编码，E203 因此跳过了该索引的捕获。我修改了硬件译码和软件宏，使两边对索引 0 的解释一致。</span><span lang="en" data-copy="en">During bring-up I found that NICE’s rs2 vector index 0 shares its encoding with the RISC-V zero register x0. The E203 skipped capture of that index. I corrected the hardware decoder and software macros so they handle index 0 consistently.</span></p>
+        </section>
+        <section class="case-section" id="experiment" aria-labelledby="experiment-title">
+          <h2 id="experiment-title"><span lang="zh-CN" data-copy="zh">板测方法与结果</span><span lang="en" data-copy="en">Board procedure and results</span></h2>
+          <p data-reading-anchor><span lang="zh-CN" data-copy="zh">2026 年 5 月 9 日，我在 A7-100T 上运行 LeNet-5 v8。固件选取十张 MNIST 图像，按编号 0–9 依次输入。我将每条串口预测与固件标签逐项核对。</span><span lang="en" data-copy="en">On 9 May 2026, I ran LeNet-5 v8 on the A7-100T. The firmware submitted ten selected MNIST images as inputs 0 through 9. I checked every prediction in the serial log against its firmware label.</span></p>
+          <figure class="board-samples">
+            <figcaption>
+              <span class="board-figure-title"><span data-copy="zh" lang="zh-CN">板上的十次预测</span><span data-copy="en" lang="en">Ten predictions on the board</span></span>
+              <span class="board-spec" lang="en">LeNet-5 v8 · A7-100T</span>
+            </figcaption>
+            <div class="board-inputs">
+              <div class="board-strip">
+                <img src="./assets/projects/mnist-board-inputs.png" width="280" height="28" alt="7, 2, 1, 0, 4, 1, 4, 9, 5, 9" loading="lazy" decoding="async">
+                <div class="board-index" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+              </div>
+            </div>
+            <p class="board-outcome"><span data-copy="zh" lang="zh-CN">固件按编号 0–9 依次输入这十张 MNIST 图像。串口记录里的十项预测均与标签一致。</span><span data-copy="en" lang="en">The firmware runs these ten MNIST images in order, from index 0 to 9. All ten predictions in the serial log match their labels.</span></p>
+          </figure>
+          <details class="board-log">
+            <summary><span data-copy="zh" lang="zh-CN">展开逐张预测</span><span data-copy="en" lang="en">Inspect each prediction</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+            <table id="board-log">
+              <caption><span data-copy="zh" lang="zh-CN">板测串口记录 · MNIST 输入 0–9</span><span data-copy="en" lang="en">Serial log · MNIST inputs 0–9</span></caption>
+              <thead><tr><th scope="col"><span data-copy="zh" lang="zh-CN">图像编号</span><span data-copy="en" lang="en">Image index</span></th><th scope="col"><span data-copy="zh" lang="zh-CN">板上预测</span><span data-copy="en" lang="en">Prediction</span></th><th scope="col"><span data-copy="zh" lang="zh-CN">预期类别</span><span data-copy="en" lang="en">Expected class</span></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>7</td><td>7</td></tr>
+                <tr><th scope="row">1</th><td>2</td><td>2</td></tr>
+                <tr><th scope="row">2</th><td>1</td><td>1</td></tr>
+                <tr><th scope="row">3</th><td>0</td><td>0</td></tr>
+                <tr><th scope="row">4</th><td>4</td><td>4</td></tr>
+                <tr><th scope="row">5</th><td>1</td><td>1</td></tr>
+                <tr><th scope="row">6</th><td>4</td><td>4</td></tr>
+                <tr><th scope="row">7</th><td>9</td><td>9</td></tr>
+                <tr><th scope="row">8</th><td>5</td><td>5</td></tr>
+                <tr><th scope="row">9</th><td>9</td><td>9</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <div class="board-source-links">
+            <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/lenet5_uart_output.txt"><span data-copy="zh" lang="zh-CN">原始串口日志</span><span data-copy="en" lang="en">Original serial log</span></a>
+            <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/sw/inc/mnist_test_images.h"><span data-copy="zh" lang="zh-CN">固件输入与标签</span><span data-copy="en" lang="en">Firmware inputs and labels</span></a>
+            <a class="text-link" href="https://github.com/Justin-Ju-0413/riscv_cnn_accelerator/blob/d196cb8f064743bc876de3027b50ca40f66e4931/docs/design_history/board_bringup/2026-05-09_nice_rs2_fix_verification/BOARD_VERIFICATION.md"><span lang="zh-CN" data-copy="zh">译码修复与板测报告</span><span lang="en" data-copy="en">Decoder fix and board report</span></a>
+          </div>
+        </section>
+        <section class="case-section" id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title"><span lang="zh-CN" data-copy="zh">验证范围与来源</span><span lang="en" data-copy="en">Scope and sources</span></h2>
+          <p><span lang="zh-CN" data-copy="zh">这组结果记录十张指定样本的板上输出。板测报告另有卷积核的周期对照，使用独立的输入和计时范围。</span><span lang="en" data-copy="en">These results describe the board outputs for ten selected images. The board report also has a separate convolution-kernel comparison with its own input and timing window.</span></p>
+          <a class="text-link" href="./archive.html#nice"><span lang="zh-CN" data-copy="zh">查看档案中的验证记录</span><span lang="en" data-copy="en">Read the validation record in the archive</span></a>
+        </section>
+      </article>
+    </main>
+    <footer class="case-footer">
+      <a class="text-link" href="./index.html#notes"><span lang="zh-CN" data-copy="zh">返回精选研究</span><span lang="en" data-copy="en">Back to selected research</span></a>
+      <a class="text-link" href="#top"><span lang="zh-CN" data-copy="zh">回到页首</span><span lang="en" data-copy="en">Back to top</span></a>
+    </footer>
+  </div>
+</body>
+</html>
